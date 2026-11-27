@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
@@ -183,6 +184,11 @@
   /* Table (ledger style) */
   .ledger-wrap{overflow-x:auto; border-radius:var(--radius); border:1px solid var(--border); background:var(--card);}
   table{width:100%; border-collapse:collapse; font-size:13px; min-width:640px;}
+  .ledger-wrap.compact table{width:auto; min-width:0;}
+  .ledger-wrap.compact th, .ledger-wrap.compact td{padding:8px 16px 8px 0;}
+  .ledger-wrap.compact th:first-child, .ledger-wrap.compact td:first-child{padding-left:14px;}
+  .ledger-wrap.compact th:last-child, .ledger-wrap.compact td:last-child{padding-right:14px;}
+  .col-tight{width:1%;}
   thead th{
     text-align:left; font-weight:600; color:var(--ink-soft); font-size:11.5px; letter-spacing:.4px;
     padding:10px 12px; border-bottom:2px solid var(--border); background:var(--paper); white-space:nowrap;
@@ -278,175 +284,6 @@
     .dash-item{border-right:none; border-bottom:1px dotted var(--paper-line);}
     .cover-title h1{font-size:19px;}
   }
-
-/* ===== v4：紀錄頁表格緊湊化 ===== */
-.compact-record-table{
-  width:100%;
-  table-layout:auto;
-}
-.compact-record-table th,
-.compact-record-table td{
-  padding:7px 8px !important;
-  line-height:1.25;
-  vertical-align:middle;
-  white-space:nowrap;
-}
-.compact-record-table th{font-size:12px;}
-.compact-record-table td{font-size:13px;}
-.compact-record-table th:first-child,
-.compact-record-table td:first-child,
-.compact-record-table th:last-child,
-.compact-record-table td:last-child{width:1%;}
-@media(max-width:700px){
-  .compact-record-table th,
-  .compact-record-table td{
-    padding:6px 6px !important;
-    font-size:12px;
-  }
-}
-
-
-/* ===== v5：指定欄位取消被剩餘空間拉開 =====
-   手動每日盈虧：日期 / 類型 / 金額靠攏
-   還款紀錄：日期 / 還款金額靠攏
-*/
-.manual-daily-table,
-.repayment-compact-table{
-  width:max-content !important;
-  min-width:100%;
-  table-layout:auto !important;
-}
-.manual-daily-table th:nth-child(1),
-.manual-daily-table td:nth-child(1){width:100px !important;}
-.manual-daily-table th:nth-child(2),
-.manual-daily-table td:nth-child(2){width:82px !important;}
-.manual-daily-table th:nth-child(3),
-.manual-daily-table td:nth-child(3){width:110px !important;}
-
-.repayment-compact-table th:nth-child(1),
-.repayment-compact-table td:nth-child(1){width:100px !important;}
-.repayment-compact-table th:nth-child(2),
-.repayment-compact-table td:nth-child(2){width:120px !important;}
-
-/* 數字欄不再吃掉多餘寬度；備註欄吸收剩餘空間 */
-.manual-daily-table th:nth-child(3),
-.manual-daily-table td:nth-child(3),
-.repayment-compact-table th:nth-child(2),
-.repayment-compact-table td:nth-child(2){
-  text-align:right;
-}
-@media(max-width:700px){
-  .manual-daily-table th:nth-child(1),
-  .manual-daily-table td:nth-child(1),
-  .repayment-compact-table th:nth-child(1),
-  .repayment-compact-table td:nth-child(1){width:88px !important;}
-  .manual-daily-table th:nth-child(2),
-  .manual-daily-table td:nth-child(2){width:68px !important;}
-  .manual-daily-table th:nth-child(3),
-  .manual-daily-table td:nth-child(3){width:96px !important;}
-  .repayment-compact-table th:nth-child(2),
-  .repayment-compact-table td:nth-child(2){width:104px !important;}
-}
-
-
-/* v6 配息紀錄欄位緊湊化 */
-.dividend-compact-table{width:max-content!important;min-width:100%;table-layout:auto!important}
-.dividend-compact-table th:nth-child(1),.dividend-compact-table td:nth-child(1){width:100px!important}
-.dividend-compact-table th:nth-child(2),.dividend-compact-table td:nth-child(2){width:76px!important}
-.dividend-compact-table th:nth-child(3),.dividend-compact-table td:nth-child(3){width:105px!important}
-.dividend-compact-table th:nth-child(4),.dividend-compact-table td:nth-child(4){width:92px!important}
-.dividend-compact-table th:nth-child(5),.dividend-compact-table td:nth-child(5){width:82px!important}
-.dividend-compact-table th:nth-child(6),.dividend-compact-table td:nth-child(6){width:105px!important}
-@media(max-width:700px){
-.dividend-compact-table th:nth-child(1),.dividend-compact-table td:nth-child(1){width:88px!important}
-.dividend-compact-table th:nth-child(2),.dividend-compact-table td:nth-child(2){width:66px!important}
-.dividend-compact-table th:nth-child(3),.dividend-compact-table td:nth-child(3){width:92px!important}
-.dividend-compact-table th:nth-child(4),.dividend-compact-table td:nth-child(4){width:82px!important}
-.dividend-compact-table th:nth-child(5),.dividend-compact-table td:nth-child(5){width:72px!important}
-.dividend-compact-table th:nth-child(6),.dividend-compact-table td:nth-child(6){width:94px!important}}
-
-/* v7 庫存頁一鍵更新股價 */
-@media(max-width:700px){
-  .panel-tools [data-action="bulk-update-holdings-prices"]{
-    padding:7px 9px;
-    font-size:12px;
-  }
-}
-
-/* v9：圖表改為原生 SVG，不依賴 Chart.js / CDN */
-.native-chart-box{height:auto!important;min-height:240px;overflow:hidden}
-.native-chart-svg{display:block;width:100%;height:190px;margin-top:4px}
-.native-donut-wrap{display:flex;align-items:center;justify-content:center;gap:14px;min-height:190px}
-.native-donut-svg{width:150px;height:150px;flex:0 0 150px}
-.native-legend{display:flex;flex-direction:column;gap:5px;max-height:176px;overflow:auto;min-width:0}
-.native-legend-item{font-size:10.5px;color:var(--ink-soft);display:flex;align-items:center;gap:5px;line-height:1.25}
-.native-legend-item strong{color:var(--ink)}
-.native-legend-dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
-.native-legend-pct{font-family:'IBM Plex Mono',monospace;color:var(--ink)}
-@media(max-width:720px){
-  .native-donut-wrap{flex-direction:column;gap:4px}
-  .native-legend{width:100%;max-height:120px}
-  .native-chart-svg{height:180px}
-}
-
-
-/* ===== v10：投資成本 ===== */
-/* v13：初始資金固定取最早手動 fundLogs；自動同步紀錄不作為初始值 */
-.capital-summary-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:10px;
-  margin:4px 0 16px;
-}
-.capital-summary-item{
-  border:1px solid var(--paper-line);
-  background:rgba(255,255,255,.46);
-  border-radius:10px;
-  padding:11px 13px;
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-}
-.capital-summary-item span{font-size:11.5px;color:var(--ink-soft);}
-.capital-summary-item strong{font-size:17px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
-.panel-note{font-size:11.5px;color:var(--ink-soft);margin:-4px 0 12px;}
-.capital-flow-table{width:max-content!important;min-width:100%;table-layout:auto!important;}
-.capital-flow-table th,.capital-flow-table td{padding:7px 8px!important;white-space:nowrap;}
-.capital-flow-table th:nth-child(1),.capital-flow-table td:nth-child(1){width:100px!important;}
-.capital-flow-table th:nth-child(2),.capital-flow-table td:nth-child(2){width:88px!important;}
-.capital-flow-table th:nth-child(3),.capital-flow-table td:nth-child(3){width:115px!important;}
-.capital-modal-summary{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:8px;
-  margin:0 0 14px;
-}
-.capital-modal-summary>div{
-  border:1px solid var(--paper-line);
-  border-radius:8px;
-  padding:9px 10px;
-  background:rgba(255,255,255,.4);
-}
-.capital-modal-summary span{display:block;font-size:11px;color:var(--ink-soft);margin-bottom:3px;}
-.capital-modal-summary strong{font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
-@media(max-width:700px){
-  .capital-summary-grid,.capital-modal-summary{grid-template-columns:1fr;gap:6px;}
-  .capital-summary-item{padding:9px 11px;}
-  .capital-flow-table th:nth-child(1),.capital-flow-table td:nth-child(1){width:88px!important;}
-  .capital-flow-table th:nth-child(2),.capital-flow-table td:nth-child(2){width:76px!important;}
-  .capital-flow-table th:nth-child(3),.capital-flow-table td:nth-child(3){width:102px!important;}
-}
-
-
-
-
-/* v17：庫存股數/均價改由修改視窗編輯，新增庫存查詢後自動分類 */
-
-/* v18：TPEx 雙端點行情備援，補強 00950B 等含英文字母債券 ETF */
-
-/* v19：庫存股票新增刪除功能 */
-
-/* v20：補強 TPEx 股票名稱解析（例如 8358 金居） */
 </style>
 </head>
 <body>
@@ -482,9 +319,9 @@
 
     <nav class="tabs-section" id="sectionTabs">
       <button data-tab="daily">每日盈虧</button>
+      <button data-tab="transactions">交易紀錄</button>
       <button data-tab="dividends">配息紀錄</button>
       <button data-tab="holdings">庫存股票</button>
-      <button data-tab="investment-cost">投資成本</button>
       <button data-tab="repayment">還款紀錄</button>
     </nav>
 
@@ -515,9 +352,7 @@ function defaultState(){
     dividends: [],       // {id, accountId, date, symbol, name, perShare, shares, total, note}
     priceLogs: [],        // {id, date, symbol, price}
     holdingsMeta: [],     // {id, accountId, symbol, name, category, freq, expectedDate, note}
-    manualHoldings: [],   // {id, accountId, symbol, name, category, shares, avgCost} - directly editable holdings
     fundLogs: [],          // {id, accountId, date, ownAmount, marginAmount, note} - manually-entered snapshot of capital invested vs borrowed
-    capitalFlowLogs: [],   // {id, accountId, date, type:'deposit'|'withdraw', amount, note} - investment capital in/out
     repaymentLogs: [],     // {id, accountId, date, amount, note} - manually-entered per-period loan repayment record
     dailyPLLogs: []        // {id, accountId, date, type:'profit'|'loss', amount, note} - manually-entered daily gain/loss, independent of computed holdings
   };
@@ -703,323 +538,114 @@ function calcDefaultTax(shares, price, category, isDayTrade){
 }
 
 /* ============================= TAIWAN MARKET DATA (TWSE / TPEx open data) ============================= */
-/*
-  行情查詢 v2
-  - 合併原本重複的兩套市場資料模組
-  - 官方端點直連優先；若瀏覽器因 file:// / CORS 阻擋，才依序嘗試備援代理
-  - 上市、上櫃分別記錄連線狀態，不再把「網路失敗」誤顯示成「查無此股票代號」
-  - 日期同時支援民國/西元、YYYYMMDD / YYYMMDD / 斜線 / 連字號
-*/
-let marketDataCache = null;       // {byCode, fetchedAt, status:{twse,tpex}, errors:{twse,tpex}}
+// Public, no-auth open data endpoints. Used to auto-fill company names and fetch today's closing prices.
+// TWSE (上市): whole-market daily quotes, includes Code/Name/ClosingPrice.
+// TPEx (上櫃): whole-market daily quotes, includes SecuritiesCompanyCode/Close and a company-name field
+// (field name not 100% verified, so we try a few candidates defensively).
+let marketDataCache = null; // {byCode: {CODE:{name, close}}, fetchedAt}
 let marketDataFetchInFlight = null;
 
-function withOverallTimeout(promise, ms){
-  let timer;
-  const timeout = new Promise((_, reject)=>{
-    timer = setTimeout(()=>reject(new Error('操作逾時')), ms);
-  });
-  return Promise.race([promise, timeout]).finally(()=>clearTimeout(timer));
-}
-
-function numOrNull(v){
-  if(v==null || v==='') return null;
-  const n = parseFloat(String(v).replace(/,/g,''));
-  return Number.isFinite(n) ? n : null;
-}
-
-function parseMarketDate(value){
-  if(!value) return null;
-  let s = String(value).trim();
-  if(!s) return null;
-
-  // 先處理含 / 或 - 的格式，例如 115/08/28、2026/08/28、2026-08-28
-  let m = s.match(/^(name: await resolveTaiwanStockName(symbol, hit.name),d{3,4})[name: await resolveTaiwanStockName(symbol, hit.name),/\-](\d{1,2})[\/\-](\d{1,2})$/);
-  if(m){
-    let y = parseInt(m[1],10);
-    if(y < 1911) y += 1911;
-    return `${String(y).padStart(4,'0')}-${String(parseInt(m[2],10)).padStart(2,'0')}-${String(parseInt(m[3],10)).padStart(2,'0')}`;
-  }
-
-  // 去除非數字後再判斷 7 位民國或 8 位西元
-  s = s.replace(/\D/g,'');
-  if(/^\d{7}$/.test(s)){
-    const y = parseInt(s.slice(0,3),10) + 1911;
-    return `${y}-${s.slice(3,5)}-${s.slice(5,7)}`;
-  }
-  if(/^\d{8}$/.test(s)){
-    return `${s.slice(0,4)}-${s.slice(4,6)}-${s.slice(6,8)}`;
-  }
-  return null;
-}
-
-function rocToIso(v){ return parseMarketDate(v); }
-
-async function fetchJsonOne(url, timeoutMs=8000){
-  const controller = new AbortController();
-  const timer = setTimeout(()=>controller.abort(), timeoutMs);
-  try{
-    const res = await fetch(url, {cache:'no-store', signal:controller.signal});
-    if(!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-async function fetchMarketJson(url, timeoutMs=8000){
-  const attempts = [
-    {name:'direct', url},
-    {name:'corsproxy.io', url:'https://corsproxy.io/?url=' + encodeURIComponent(url)},
-    {name:'allorigins', url:'https://api.allorigins.win/raw?url=' + encodeURIComponent(url)}
-  ];
-  const errors = [];
-  for(const a of attempts){
-    try{
-      return await fetchJsonOne(a.url, timeoutMs);
-    }catch(e){
-      errors.push(`${a.name}: ${e && e.message ? e.message : e}`);
-    }
-  }
-  throw new Error(errors.join('；'));
-}
-
-function normalizeTwseRows(rows, byCode){
-  if(!Array.isArray(rows)) throw new Error('TWSE 回傳格式不符');
-  let count = 0;
-  rows.forEach(r=>{
-    const code = String(r.Code || r.code || '').trim().toUpperCase();
-    if(!code) return;
-    const name = String(r.Name || r.name || '').trim();
-    const close = numOrNull(r.ClosingPrice != null ? r.ClosingPrice : r.Close);
-    const date = parseMarketDate(r.Date || r.date);
-    byCode[code] = {name, close, date, market:'上市'};
-    count++;
-  });
-  if(count===0) throw new Error('TWSE 無有效股票資料');
-}
-
-function extractTpexName(r){
-  const direct = String(
-    r.CompanyName || r.SecuritiesCompanyName || r.SecuritiesName ||
-    r.SecuritiesNameChinese || r.ChineseName || r.CompanyAbbreviation ||
-    r.CompanyShortName || r.ShortName || r.Name || r.CommonName ||
-    r.CodeName || r.StockName || r.公司名稱 || r.證券名稱 || r.名稱 || ''
-  ).trim();
-  if(direct) return direct;
-  for(const [k,v] of Object.entries(r||{})){
-    const key=String(k).toLowerCase();
-    if(key.includes('name')||key.includes('公司名稱')||key.includes('證券名稱')||key==='名稱'){
-      const s=String(v??'').trim();
-      if(s && !/^\d+([.,]\d+)?$/.test(s)) return s;
-    }
-  }
-  return '';
-}
-
-function normalizeTpexRows(rows, byCode){
-  if(!Array.isArray(rows)) throw new Error('TPEx 回傳格式不符');
-  let count = 0;
-  rows.forEach(r=>{
-    const code = String(
-      r.SecuritiesCompanyCode || r.SecuritiesCode || r.Code || r.CompanyCode ||
-      r.SecurityCode || r.CommonStock || r.StockNo || r.Symbol || ''
-    ).trim().toUpperCase();
-    if(!code) return;
-
-    const name = extractTpexName(r);
-
-    const close = numOrNull(
-      r.Close != null ? r.Close :
-      r.ClosingPrice != null ? r.ClosingPrice :
-      r.Close_Price != null ? r.Close_Price :
-      r.LastPrice != null ? r.LastPrice :
-      r.TradePrice != null ? r.TradePrice :
-      r.Price
-    );
-
-    const date = parseMarketDate(r.Date || r.TradeDate || r.DataDate || r.date);
-
-    const prev = byCode[code];
-    byCode[code] = {
-      name: name || (prev && prev.name) || code,
-      close: close != null ? close : (prev ? prev.close : null),
-      date: date || (prev && prev.date) || null,
-      market:'上櫃'
-    };
-    count++;
-  });
-  if(count===0) throw new Error('TPEx 無有效股票資料');
-}
-
-async function fetchTaiwanMarketSnapshot(forceRefresh=false){
+async function fetchTaiwanMarketSnapshot(forceRefresh){
   if(marketDataFetchInFlight) return marketDataFetchInFlight;
-  if(marketDataCache && !forceRefresh && Date.now()-marketDataCache.fetchedAt < 5*60*1000){
-    return marketDataCache;
-  }
-
+  if(marketDataCache && !forceRefresh) return marketDataCache;
   marketDataFetchInFlight = (async ()=>{
     const byCode = {};
-    const status = {twse:false, tpex:false};
-    const errors = {twse:'', tpex:''};
-
-    const [twseRes, tpexDailyRes, tpexQuotesRes] = await Promise.allSettled([
-      fetchMarketJson('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL'),
-      fetchMarketJson('https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes'),
-      fetchMarketJson('https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes')
-    ]);
-
-    if(twseRes.status==='fulfilled'){
-      try{
-        normalizeTwseRows(twseRes.value, byCode);
-        status.twse = true;
-      }catch(e){
-        errors.twse = e.message || String(e);
-      }
-    }else{
-      errors.twse = twseRes.reason && twseRes.reason.message ? twseRes.reason.message : String(twseRes.reason);
-    }
-
-    const tpexErrors = [];
-
-    if(tpexDailyRes.status==='fulfilled'){
-      try{
-        normalizeTpexRows(tpexDailyRes.value, byCode);
-        status.tpex = true;
-      }catch(e){
-        tpexErrors.push(e.message || String(e));
-      }
-    }else{
-      tpexErrors.push(tpexDailyRes.reason && tpexDailyRes.reason.message ? tpexDailyRes.reason.message : String(tpexDailyRes.reason));
-    }
-
-    // 第二個官方 TPEx 收盤行情端點作為備援。
-    // 對 00950B 這類含英文字母的上櫃債券 ETF，可避免單一端點缺值時抓不到收盤價。
-    if(tpexQuotesRes.status==='fulfilled'){
-      try{
-        normalizeTpexRows(tpexQuotesRes.value, byCode);
-        status.tpex = true;
-      }catch(e){
-        tpexErrors.push(e.message || String(e));
-      }
-    }else{
-      tpexErrors.push(tpexQuotesRes.reason && tpexQuotesRes.reason.message ? tpexQuotesRes.reason.message : String(tpexQuotesRes.reason));
-    }
-
-    if(tpexErrors.length) errors.tpex = tpexErrors.join('；');
-
-    if(!status.twse && !status.tpex){
-      throw new Error('證交所與櫃買中心目前都無法連線。若你是直接開啟本機 HTML，可能是瀏覽器的 CORS / 網路限制；仍可手動輸入股票名稱與成交價。');
-    }
-
-    marketDataCache = {byCode, fetchedAt:Date.now(), status, errors};
+    let anySuccess = false;
+    try{
+      const rows = await fetchJsonWithCorsFallback('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL');
+      rows.forEach(r=>{
+        if(r.Code){
+          const close = parseFloat(r.ClosingPrice);
+          byCode[r.Code] = { name: r.Name||'', close: isFinite(close)&&r.ClosingPrice!==''?close:null };
+        }
+      });
+      anySuccess = true;
+    }catch(e){ console.error('TWSE market fetch failed', e); }
+    try{
+      const rows2 = await fetchJsonWithCorsFallback('https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes');
+      rows2.forEach(r=>{
+        const code = r.SecuritiesCompanyCode || r.Code || r.CommonStock;
+        if(!code) return;
+        const name = r.CompanyName || r.Name || r.CodeName || (byCode[code]&&byCode[code].name) || '';
+        const closeRaw = r.Close!=null ? r.Close : r.ClosingPrice;
+        const close = parseFloat(closeRaw);
+        if(!byCode[code]) byCode[code] = { name, close: isFinite(close)?close:null };
+        else { if(!byCode[code].name) byCode[code].name = name; if(byCode[code].close==null && isFinite(close)) byCode[code].close = close; }
+      });
+      anySuccess = true;
+    }catch(e){ console.error('TPEx market fetch failed', e); }
+    marketDataFetchInFlight = null;
+    if(!anySuccess) return null;
+    marketDataCache = { byCode, fetchedAt: Date.now() };
     return marketDataCache;
   })();
-
-  try{
-    return await marketDataFetchInFlight;
-  } finally {
-    marketDataFetchInFlight = null;
-  }
+  return marketDataFetchInFlight;
 }
 
 async function lookupCompanyName(code){
-  code = String(code||'').trim().toUpperCase();
   if(!code) return null;
-  try{
-    const snap = await fetchTaiwanMarketSnapshot(false);
-    return snap.byCode[code] ? snap.byCode[code].name : null;
-  }catch(e){
-    console.error('lookupCompanyName failed', e);
-    return null;
-  }
-}
-
-function upsertPriceLog(symbol, date, price){
-  if(!symbol || !date || price==null) return;
-  const existing = state.priceLogs.find(p=>p.symbol===symbol && p.date===date);
-  if(existing) existing.price = price;
-  else state.priceLogs.push({id:uid(), date, symbol, price});
+  const snap = await fetchTaiwanMarketSnapshot();
+  if(!snap) return null;
+  const entry = snap.byCode[code];
+  return entry ? entry.name : null;
 }
 
 async function bulkFetchTodayPrices(){
+  const today = todayStr();
   const accId = state.activeAccountId;
   const {holdings} = computeHoldings(accId);
-  const symbols = Array.from(
-    new Set(holdings.map(h=>String(h.symbol||'').trim().toUpperCase()))
-  ).filter(Boolean);
+  const symbolsSeen = new Set();
+  holdings.forEach(h=>symbolsSeen.add(h.symbol));
+  const symbols = Array.from(symbolsSeen);
+  if(symbols.length===0){ stampToast('目前無庫存可更新', true); return; }
+  stampToast('正在抓取最新收盤價…');
 
-  if(symbols.length===0){
-    stampToast('目前無庫存可更新', true);
-    return;
-  }
-
-  stampToast(`正在更新 ${symbols.length} 檔庫存最近收盤價…`);
-
-  let updated = 0;
-  const failed = [];
-  const today = todayStr();
-
-  // 不再使用整批市場快照 API。
-  // 改為逐檔重用單一股票可正常工作的 lookupStockInfo()，
-  // 可避開部分瀏覽器對 TWSE/TPEx 批次端點的 CORS / 連線限制。
-  for(const symbol of symbols){
-    try{
-      const info = await withOverallTimeout(
-        lookupStockInfo(symbol, today),
-        20000
-      );
-
-      if(info && info.ok && info.price!=null){
-        upsertPriceLog(symbol, info.date || today, info.price);
-
-        // 若成功抓到名稱，也順便補齊庫存 meta/交易名稱，避免只顯示代號。
-        if(info.name){
-          state.holdingsMeta
-            .filter(m=>m.symbol===symbol && (accId==='all' || m.accountId===accId))
-            .forEach(m=>{
-              if(!m.name || m.name===symbol) m.name = info.name;
-            });
-
-          state.transactions
-            .filter(t=>t.symbol===symbol && (accId==='all' || t.accountId===accId))
-            .forEach(t=>{
-              if(!t.name || t.name===symbol) t.name = info.name;
-            });
+  // Try the whole-market snapshot first — this is the original, proven-working method.
+  let updated = 0, notFound = [];
+  let stillMissing = symbols;
+  try{
+    const snap = await fetchTaiwanMarketSnapshot(true);
+    if(snap){
+      stillMissing = [];
+      symbols.forEach(symbol=>{
+        const entry = snap.byCode[symbol];
+        if(entry && entry.close!=null){
+          upsertPriceLog(symbol, today, entry.close);
+          updated++;
+        } else {
+          stillMissing.push(symbol);
         }
-
-        updated++;
-      }else{
-        failed.push({
-          symbol,
-          reason:(info && (info.reason || info.note)) || '查無可用收盤價'
-        });
-      }
-    }catch(e){
-      console.error('bulk single-symbol update failed', symbol, e);
-      failed.push({
-        symbol,
-        reason:e && e.message ? e.message : '更新失敗'
       });
+    }
+  }catch(e){ console.error('whole-market bulk fetch failed', e); }
+
+  if(stillMissing.length>0){
+    // small single/batch-symbol endpoint as a fallback for whatever the snapshot missed
+    try{
+      const quotes = await fetchMisQuotes(stillMissing);
+      stillMissing.forEach(symbol=>{
+        const q = quotes[symbol];
+        if(q && q.price!=null){
+          upsertPriceLog(symbol, q.date||today, q.price);
+          updated++;
+        } else {
+          notFound.push(symbol);
+        }
+      });
+    }catch(e){
+      console.error('MIS fallback bulk fetch failed', e);
+      notFound.push(...stillMissing);
     }
   }
 
   if(updated>0){
     saveState(false);
     render();
-
-    if(failed.length===0){
-      stampToast(`已更新 ${updated} 檔庫存最近收盤價`);
-    }else{
-      stampToast(`已更新 ${updated} 檔，另有 ${failed.length} 檔未能更新：${failed.map(x=>x.symbol).join('、')}`, true);
-    }
-  }else{
-    const detail = failed.length
-      ? failed.map(x=>`${x.symbol}：${x.reason}`).join('；')
-      : '目前無法取得行情';
-    stampToast(`本次沒有股票更新成功。${detail}`, true);
+    stampToast(`已更新 ${updated} 檔最新價格${notFound.length?'，'+notFound.length+' 檔查無資料':''}`);
+  } else {
+    stampToast('無法取得股價資料，請確認網路連線或稍後再試', true);
   }
 }
-
 
 /* ============================= ACCOUNT HELPERS ============================= */
 function getRealAccounts(){ return state.accounts; }
@@ -1048,42 +674,6 @@ function ensureMeta(accountId, symbol, name, category){
   return m;
 }
 
-
-function inferStockCategory(info, symbol, name){
-  const n = String(name || (info && info.name) || '').toUpperCase();
-  const raw = JSON.stringify(info || {}).toUpperCase();
-
-  // 台股 ETF 名稱與市場資料通常會包含 ETF / 指數 / 債券 / 槓桿反向等特徵。
-  if(
-    raw.includes('ETF') ||
-    n.includes('ETF') ||
-    /^(00|006|007|008|009)/.test(String(symbol||'')) ||
-    n.includes('指數') ||
-    n.includes('高股息') ||
-    n.includes('債') ||
-    n.includes('正2') ||
-    n.includes('反1')
-  ) return 'etf';
-
-  return 'stock';
-}
-
-function manualHoldingFor(accountId, symbol){
-  return state.manualHoldings.find(h=>h.accountId===accountId && h.symbol===symbol);
-}
-function upsertManualHolding(accountId, symbol, name, category, shares, avgCost){
-  let h = manualHoldingFor(accountId, symbol);
-  if(!h){
-    h = {id:uid(), accountId, symbol, name:name||symbol, category:category||'stock', shares:0, avgCost:0};
-    state.manualHoldings.push(h);
-  }
-  h.name = name || h.name || symbol;
-  h.category = category || h.category || 'stock';
-  h.shares = Math.max(0, Number(shares)||0);
-  h.avgCost = Math.max(0, Number(avgCost)||0);
-  return h;
-}
-
 /* ============================= CORE CALC ============================= */
 // Replays transactions up to (and including) asOfDate using weighted-average cost method.
 function computeHoldingsAsOf(accountId, asOfDate){
@@ -1091,7 +681,7 @@ function computeHoldingsAsOf(accountId, asOfDate){
     .filter(t=>t.date<=asOfDate)
     .sort((a,b)=> a.date.localeCompare(b.date) || (a.seq||0)-(b.seq||0));
   const map = {};
-
+  let cumRealized = 0;
   for(const t of txs){
     const key = t.accountId + '|' + t.symbol;
     if(!map[key]) map[key] = {symbol:t.symbol, name:t.name, category:t.category, accountId:t.accountId, shares:0, cost:0};
@@ -1105,34 +695,19 @@ function computeHoldingsAsOf(accountId, asOfDate){
       const avg = h.shares>0 ? h.cost/h.shares : 0;
       const sellShares = Math.min(t.shares, h.shares);
       const soldCost = avg*sellShares;
+      const proceeds = sellShares*t.price - (t.fee||0) - (t.tax||0);
+      const realized = proceeds - soldCost;
+      cumRealized += realized;
       h.cost = Math.max(0, h.cost - soldCost);
       h.shares = Math.max(0, h.shares - sellShares);
       if(h.shares < 0.0000001){ h.shares = 0; h.cost = 0; }
     }
   }
-
-  // 手動庫存資料優先，讓庫存頁可直接修改股數與均價。
-  state.manualHoldings
-    .filter(h=>accountId==='all' || h.accountId===accountId)
-    .forEach(mh=>{
-      const key = mh.accountId + '|' + mh.symbol;
-      map[key] = {
-        symbol:mh.symbol,
-        name:mh.name,
-        category:mh.category,
-        accountId:mh.accountId,
-        shares:Number(mh.shares)||0,
-        avgCost:Number(mh.avgCost)||0,
-        cost:(Number(mh.shares)||0)*(Number(mh.avgCost)||0)
-      };
-    });
-
   const holdings = Object.values(map).filter(h=>h.shares>0.0000001).map(h=>{
-    h.avgCost = h.avgCost!=null ? h.avgCost : (h.shares>0 ? h.cost/h.shares : 0);
-    h.cost = h.shares*h.avgCost;
+    h.avgCost = h.shares>0 ? h.cost/h.shares : 0;
     return h;
   });
-  return {holdings, cumRealizedPL: manualDailyPLTotal(accountId, asOfDate)};
+  return {holdings, cumRealizedPL: cumRealized};
 }
 function computeHoldings(accountId){ return computeHoldingsAsOf(accountId, todayStr()); }
 
@@ -1142,154 +717,194 @@ function latestPrice(symbol, asOfDate){
   logs.sort((a,b)=>a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   return logs[logs.length-1].price;
 }
+function upsertPriceLog(symbol, date, price){
+  const existing = state.priceLogs.find(p=>p.symbol===symbol && p.date===date);
+  if(existing) existing.price = price;
+  else state.priceLogs.push({id:uid(), date, symbol, price});
+}
 
-/* ============================= MARKET DATA LOOKUP ============================= */
-// 歷史上市收盤價：使用同一套 fetchMarketJson；失敗時只影響歷史價格，不影響股票代號辨識。
+/* ============================= MARKET DATA (TWSE / TPEx open data — free, no key) ============================= */
+// Fetches run in the person's own browser at click-time; nothing is proxied through Claude.
+// TWSE/TPEx's open-data endpoints may not send CORS headers for direct browser fetch in every
+// environment, so we try a direct fetch first and fall back to a public CORS proxy automatically.
+let twseAllCache = null;   // {date:'YYYY-MM-DD', bySymbol:{code:{name,close}}}
+let tpexAllCache = null;   // same shape, best-effort field parsing (TPEx's schema is less documented)
+
+async function fetchWithTimeout(url, ms){
+  const controller = new AbortController();
+  const timer = setTimeout(()=>controller.abort(), ms||6000);
+  try{
+    return await fetch(url, {signal: controller.signal});
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function fetchJsonWithCorsFallback(url){
+  try{
+    const res = await fetchWithTimeout(url, 6000);
+    if(res.ok) return await res.json();
+  }catch(e){ /* fall through to proxy chain */ }
+  const proxies = [
+    u => 'https://corsproxy.io/?url=' + encodeURIComponent(u),
+    u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u)
+  ];
+  let lastErr = null;
+  for(const buildProxyUrl of proxies){
+    try{
+      const res = await fetchWithTimeout(buildProxyUrl(url), 6000);
+      if(res.ok) return await res.json();
+      lastErr = new Error('fetch failed: ' + res.status);
+    }catch(e){ lastErr = e; }
+  }
+  throw lastErr || new Error('fetch failed');
+}
+
+// Belt-and-suspenders: guarantees the caller gets a result within `ms`, even if something
+// deep in the fetch/fallback chain unexpectedly never settles.
+function withOverallTimeout(promise, ms){
+  return Promise.race([
+    promise,
+    new Promise((_, reject)=> setTimeout(()=>reject(new Error('操作逾時')), ms))
+  ]);
+}
+
+function rocToIso(rocStr){
+  if(!rocStr) return null;
+  const s = String(rocStr).trim();
+  const y = parseInt(s.slice(0,3),10) + 1911;
+  const m = s.slice(3,5), d = s.slice(5,7);
+  if(!m || !d) return null;
+  return `${y}-${m}-${d}`;
+}
+function numOrNull(v){
+  if(v==null || v==='') return null;
+  const n = parseFloat(String(v).replace(/,/g,''));
+  return isNaN(n) ? null : n;
+}
+
+// Lightweight per-symbol (or small-batch) quote endpoint — payload is tiny (a few KB even for
+// many symbols), unlike the whole-market snapshots below, so it's much less likely to exceed a
+// CORS proxy's size limits. This is tried first for both single lookups and bulk updates.
+async function fetchMisQuotes(symbols){
+  const uniqueSymbols = Array.from(new Set((symbols||[]).map(s=>String(s).trim().toUpperCase()))).filter(Boolean);
+  if(uniqueSymbols.length===0) return {};
+  const chParts = [];
+  uniqueSymbols.forEach(s=>{ chParts.push(`tse_${s}.tw`); chParts.push(`otc_${s}.tw`); });
+  const url = `https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=${encodeURIComponent(chParts.join('|'))}&json=1&delay=0`;
+  const json = await fetchJsonWithCorsFallback(url);
+  const result = {};
+  (json.msgArray||[]).forEach(item=>{
+    const code = item.c;
+    if(!code || !item.ex) return; // empty ex = no match on that market slot
+    const zPrice = numOrNull(item.z);
+    const yPrice = numOrNull(item.y);
+    const price = (zPrice!=null && zPrice>0) ? zPrice : yPrice;
+    if(price==null) return;
+    if(!result[code] || result[code].price==null){
+      result[code] = {
+        name: item.n || item.nf || '',
+        price,
+        market: item.ex==='tse' ? '上市' : (item.ex==='otc' ? '上櫃' : ''),
+        date: item.d ? `${item.d.slice(0,4)}-${item.d.slice(4,6)}-${item.d.slice(6,8)}` : todayStr()
+      };
+    }
+  });
+  return result;
+}
+
+async function ensureTwseAllCache(){
+  if(twseAllCache) return twseAllCache;
+  const data = await fetchJsonWithCorsFallback('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL');
+  const bySymbol = {};
+  let date = null;
+  data.forEach(r=>{
+    bySymbol[r.Code] = {name: r.Name, close: numOrNull(r.ClosingPrice)};
+    if(!date) date = r.Date;
+  });
+  twseAllCache = {date: rocToIso(date), bySymbol};
+  return twseAllCache;
+}
+
+async function ensureTpexAllCache(){
+  if(tpexAllCache) return tpexAllCache;
+  const data = await fetchJsonWithCorsFallback('https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes');
+  const bySymbol = {};
+  let date = null;
+  data.forEach(r=>{
+    const code = r.Code || r.SecuritiesCompanyCode || r.CompanyCode || r.SecurityCode;
+    const name = r.Name || r.CompanyName || r.CommonName || r.SecuritiesName;
+    const close = numOrNull(r.Close || r.ClosingPrice || r.Close_Price);
+    const d = r.Date || r.date;
+    if(code){ bySymbol[code] = {name, close}; }
+    if(!date && d) date = d;
+  });
+  tpexAllCache = {date: rocToIso(date), bySymbol};
+  return tpexAllCache;
+}
+
 async function fetchTwseHistorical(symbol, dateIso){
-  if(!symbol || !dateIso) return null;
   const [y,m,d] = dateIso.split('-');
-  if(!y || !m || !d) return null;
   const url = `https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=${y}${m}01&stockNo=${encodeURIComponent(symbol)}`;
-  const json = await fetchMarketJson(url);
+  const json = await fetchJsonWithCorsFallback(url);
   if(json.stat!=='OK' || !Array.isArray(json.data)) return null;
-
-  let name = (json.title||'')
+  // title looks like "109年09月 2330 台積電 各日成交資訊" — strip the ROC year/month, the stock code, and the trailing suffix
+  const name = (json.title||'')
     .replace(/^\d+年\d+月\s*/, '')
-    .replace(new RegExp('^' + String(symbol).replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '\\s*'), '')
+    .replace(new RegExp('^' + symbol.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '\\s*'), '')
     .replace(/\s*各日成交資訊\s*$/, '')
     .trim();
-
   const rocTarget = `${parseInt(y,10)-1911}/${m}/${d}`;
-  const row = json.data.find(r=>String(r[0]||'').trim()===rocTarget);
-  return {name, price:row ? numOrNull(row[6]) : null, date:dateIso};
+  const row = json.data.find(r=>r[0]===rocTarget);
+  return {name, price: row ? numOrNull(row[6]) : null, date: dateIso};
 }
 
-
-// 若指定日期為週末、假日或休市日，往前尋找最近一次有成交資料的上市收盤價。
-async function fetchTwseLatestCloseOnOrBefore(symbol, dateIso, maxLookbackDays=15){
-  if(!symbol || !dateIso) return null;
-  const base = new Date(dateIso + 'T12:00:00');
-  if(Number.isNaN(base.getTime())) return null;
-
-  for(let offset=0; offset<=maxLookbackDays; offset++){
-    const d = new Date(base);
-    d.setDate(base.getDate() - offset);
-    const iso = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-    if(d.getDay()===0 || d.getDay()===6) continue;
-
-    try{
-      const hist = await fetchTwseHistorical(symbol, iso);
-      if(hist && hist.price!=null) return {name:hist.name, price:hist.price, date:iso};
-    }catch(e){
-      console.warn('TWSE previous close lookup failed', iso, e);
-    }
-  }
-  return null;
-}
-
-// 回傳 {ok, name, price, date, market, note, reason}
-async function resolveTaiwanStockName(symbol, currentName){
-  const clean=String(currentName||'').trim();
-  if(clean && clean!==symbol) return clean;
-  try{
-    const fresh=await fetchTaiwanMarketSnapshot(true);
-    const hit=fresh.byCode && fresh.byCode[String(symbol).trim().toUpperCase()];
-    if(hit && hit.name && String(hit.name).trim()) return String(hit.name).trim();
-  }catch(e){}
-  return clean || symbol;
-}
-
+// Looks up {name, price, date, market, note} for a stock code, preferring the requested date.
 async function lookupStockInfo(symbol, dateIso){
-  symbol = String(symbol||'').trim().toUpperCase();
+  symbol = (symbol||'').trim().toUpperCase();
   if(!symbol) return {ok:false, reason:'股票代號空白'};
   dateIso = dateIso || todayStr();
 
-  let snap;
+  // Try the whole-market snapshot first — this is the original, proven-working method.
   try{
-    snap = await withOverallTimeout(fetchTaiwanMarketSnapshot(false), 18000);
-  }catch(e){
-    console.error('Market snapshot failed', e);
+    const twseAll = await ensureTwseAllCache();
+    if(twseAll.bySymbol[symbol]){
+      const info = twseAll.bySymbol[symbol];
+      if(twseAll.date === dateIso){
+        return {ok:true, name:info.name, price:info.close, date:twseAll.date, market:'上市'};
+      }
+      const hist = await fetchTwseHistorical(symbol, dateIso).catch(()=>null);
+      if(hist && hist.price!=null) return {ok:true, name:hist.name||info.name, price:hist.price, date:dateIso, market:'上市'};
+      return {ok:true, name:info.name, price:null, date:twseAll.date, market:'上市', note:`查無 ${dateIso} 收盤價，僅取得公司名稱與最新（${twseAll.date}）收盤價 ${info.close!=null?fmtMoney(info.close):'—'} 供參考`};
+    }
+    const hist = await fetchTwseHistorical(symbol, dateIso).catch(()=>null);
+    if(hist && (hist.price!=null || hist.name)) return {ok:true, name:hist.name, price:hist.price, date:dateIso, market:'上市'};
+  }catch(e){ console.error('TWSE lookup failed', e); }
 
-    // 若整體快照失敗，仍最後嘗試一次 TWSE 個股歷史資料，以免上市股票被錯判。
+  try{
+    const tpexAll = await ensureTpexAllCache();
+    if(tpexAll.bySymbol[symbol]){
+      const info = tpexAll.bySymbol[symbol];
+      const matches = tpexAll.date === dateIso;
+      return {ok:true, name:info.name, price: matches? info.close : null, date: tpexAll.date, market:'上櫃',
+        note: matches? '' : `上櫃僅提供最新交易日（${tpexAll.date}）資料`};
+    }
+  }catch(e){ console.error('TPEx lookup failed', e); }
+
+  // Small single-symbol endpoint as a last resort — only reached if the proven method
+  // above didn't have this symbol at all (e.g. a very recent listing).
+  const isLatestRequest = dateIso === todayStr();
+  if(isLatestRequest){
     try{
-      const hist = await withOverallTimeout(fetchTwseLatestCloseOnOrBefore(symbol, dateIso, 15), 16000);
-      if(hist && hist.name){
-        return {
-          ok:true, name:hist.name, price:hist.price, date:hist.date||dateIso, market:'上市',
-          note:(hist.date && hist.date!==dateIso) ? `${dateIso} 無收盤資料，已自動帶入最近交易日 ${hist.date} 的收盤價。` : ''
-        };
+      const quotes = await fetchMisQuotes([symbol]);
+      const q = quotes[symbol];
+      if(q && q.price!=null){
+        return {ok:true, name:q.name, price:q.price, date:q.date||dateIso, market:q.market};
       }
-    }catch(_){}
-
-    return {
-      ok:false,
-      reason:e && e.message ? e.message : '行情服務連線失敗，無法驗證股票代號；請稍後再試或手動輸入股票名稱。'
-    };
+    }catch(e){ console.error('MIS lookup failed', e); }
   }
 
-  const entry = snap.byCode[symbol];
-  if(entry){
-    // 使用者選的日期正好是最新交易日
-    if(entry.date && entry.date===dateIso && entry.close!=null){
-      return {ok:true, name:entry.name, price:entry.close, date:entry.date, market:entry.market};
-    }
-
-    // 上市股票：指定日期若休市，往前尋找最近一次收盤價。
-    if(entry.market==='上市'){
-      try{
-        const hist = await withOverallTimeout(fetchTwseLatestCloseOnOrBefore(symbol, dateIso, 15), 16000);
-        if(hist && hist.price!=null){
-          return {
-            ok:true, name:hist.name||entry.name, price:hist.price, date:hist.date, market:'上市',
-            note:hist.date!==dateIso ? `${dateIso} 為非交易日或無收盤資料，已自動帶入最近交易日 ${hist.date} 的收盤價。` : ''
-          };
-        }
-      }catch(e){
-        console.warn('TWSE latest previous close lookup failed', e);
-      }
-    }
-
-    // 上櫃每日快照本身就是最近交易日資料；上市歷史查詢失敗時也可使用快照備援。
-    if(entry.close!=null && entry.date && entry.date <= dateIso){
-      return {
-        ok:true, name:entry.name||symbol, price:entry.close, date:entry.date, market:entry.market,
-        note:entry.date!==dateIso ? `${dateIso} 為非交易日或無收盤資料，已自動帶入最近交易日 ${entry.date} 的收盤價。` : ''
-      };
-    }
-
-    return {
-      ok:true, name:entry.name||symbol, price:null, date:entry.date||dateIso, market:entry.market,
-      note:`已辨識為${entry.market}「${entry.name||symbol}」，但暫時無法取得最近收盤價，成交價請手動輸入。`
-    };
-  }
-
-  // 快照沒有代號時，若 TWSE 正常，仍可用歷史 API 再驗證一次上市股票。
-  if(snap.status.twse){
-    try{
-      const hist = await withOverallTimeout(fetchTwseLatestCloseOnOrBefore(symbol, dateIso, 15), 16000);
-      if(hist && hist.name){
-        return {
-          ok:true, name:hist.name, price:hist.price, date:hist.date||dateIso, market:'上市',
-          note:(hist.date && hist.date!==dateIso) ? `${dateIso} 無收盤資料，已自動帶入最近交易日 ${hist.date} 的收盤價。` : ''
-        };
-      }
-    }catch(e){
-      console.warn('TWSE fallback lookup failed', e);
-    }
-  }
-
-  // 只有兩個市場都成功回應，才有資格明確說「查無代號」。
-  if(snap.status.twse && snap.status.tpex){
-    return {ok:false, reason:'查無此股票代號（目前涵蓋上市／上櫃股票、ETF 與債券 ETF）'};
-  }
-
-  const unavailable = [];
-  if(!snap.status.twse) unavailable.push('證交所');
-  if(!snap.status.tpex) unavailable.push('櫃買中心');
-  return {
-    ok:false,
-    reason:`${unavailable.join('、')}目前無法連線，因此無法完整確認此代號；請稍後再試或手動輸入股票名稱。`
-  };
+  return {ok:false, reason:'查無此股票代號（僅涵蓋上市／上櫃普通股票及 ETF）'};
 }
 
 function enrichHoldings(holdings, asOfDate){
@@ -1318,76 +933,6 @@ function repaymentLogsForAccount(accountId){
   if(accountId==='all') return state.repaymentLogs.slice().sort((a,b)=> b.date.localeCompare(a.date));
   return state.repaymentLogs.filter(r=>r.accountId===accountId).sort((a,b)=> b.date.localeCompare(a.date));
 }
-
-function capitalFlowsForAccount(accountId, asOfDate){
-  const cutoff = asOfDate || '9999-12-31';
-  const rows = state.capitalFlowLogs.filter(r=>r.date<=cutoff && (accountId==='all' || r.accountId===accountId));
-  return rows.slice().sort((a,b)=> b.date.localeCompare(a.date) || String(b.id).localeCompare(String(a.id)));
-}
-function isAutoCapitalFundLog(f){
-  return !!(f && (f.source==='capital-flow' || f.note==='由投資成本自動同步'));
-}
-
-function initialFundStatusForAccount(accountId, asOfDate){
-  const cutoff = asOfDate || todayStr();
-
-  function firstManualFundLog(accId){
-    const logs = state.fundLogs
-      .filter(f=>f.accountId===accId && f.date<=cutoff && !isAutoCapitalFundLog(f))
-      .sort((x,y)=> x.date.localeCompare(y.date) || String(x.id).localeCompare(String(y.id)));
-    return logs.length ? logs[0] : null;
-  }
-
-  if(accountId==='all'){
-    let own=0, margin=0, any=false;
-    state.accounts.forEach(a=>{
-      const first = firstManualFundLog(a.id);
-      if(first){
-        any = true;
-        own += Number(first.ownAmount)||0;
-        margin += Number(first.marginAmount)||0;
-      }
-    });
-    return any ? {ownAmount:own, marginAmount:margin} : {ownAmount:0, marginAmount:0};
-  }
-
-  const first = firstManualFundLog(accountId);
-  if(!first) return {ownAmount:0, marginAmount:0};
-
-  return {
-    ownAmount:Number(first.ownAmount)||0,
-    marginAmount:Number(first.marginAmount)||0
-  };
-}
-
-function capitalFlowStats(accountId, asOfDate){
-  const cutoff = asOfDate || todayStr();
-  const rows = capitalFlowsForAccount(accountId, cutoff);
-  let deposits=0, withdrawals=0;
-
-  rows.forEach(r=>{
-    const amount = Math.abs(Number(r.amount)||0);
-    if(r.type==='withdraw') withdrawals += amount;
-    else deposits += amount;
-  });
-
-  const initial = initialFundStatusForAccount(accountId, cutoff);
-  const initialOwn = Number(initial.ownAmount)||0;
-  const initialMargin = Number(initial.marginAmount)||0;
-  const initialTotal = initialOwn + initialMargin;
-  const totalInvested = initialTotal + deposits - withdrawals;
-
-  return {
-    deposits,
-    withdrawals,
-    initialOwn,
-    initialMargin,
-    initialTotal,
-    totalInvested,
-    net:totalInvested,
-    count:rows.length
-  };
-}
 function totalRepaid(accountId){
   return repaymentLogsForAccount(accountId).reduce((s,r)=>s+(r.amount||0),0);
 }
@@ -1409,63 +954,16 @@ function fundStatusFor(accountId, asOfDate){
   return accountId==='all' ? aggregateFundStatus(asOfDate) : latestFundStatus(accountId, asOfDate);
 }
 
-function applyCapitalFlowToOwnFunds(accountId, date, flowType, amount, previousEntry){
-  if(!accountId || !(amount>0)) return;
-
-  // 找指定日期以前最新一筆資金狀況作為基準。
-  const priorLogs = state.fundLogs
-    .filter(f=>f.accountId===accountId && f.date<=date)
-    .sort((a,b)=> a.date.localeCompare(b.date) || String(a.id).localeCompare(String(b.id)));
-
-  let baseOwn = priorLogs.length ? (Number(priorLogs[priorLogs.length-1].ownAmount)||0) : 0;
-  let baseMargin = priorLogs.length ? (Number(priorLogs[priorLogs.length-1].marginAmount)||0) : 0;
-
-  // 編輯既有資金流時，先反向還原舊資金流影響，再套用新值。
-  if(previousEntry && previousEntry.accountId===accountId){
-    const prevAmount = Math.abs(Number(previousEntry.amount)||0);
-    if(previousEntry.type==='withdraw') baseOwn += prevAmount;
-    else baseOwn -= prevAmount;
-  }
-
-  if(flowType==='withdraw') baseOwn = Math.max(0, baseOwn - amount);
-  else baseOwn += amount;
-
-  // 只更新同一天「由投資成本自動同步」的快照。
-  // 手動輸入的資金狀況永遠保留，避免初始資金被覆寫。
-  const sameDateAuto = state.fundLogs
-    .filter(f=>f.accountId===accountId && f.date===date && isAutoCapitalFundLog(f))
-    .sort((a,b)=> String(a.id).localeCompare(String(b.id)));
-
-  if(sameDateAuto.length){
-    const target = sameDateAuto[sameDateAuto.length-1];
-    target.ownAmount = baseOwn;
-    target.marginAmount = baseMargin;
-    target.note = '由投資成本自動同步';
-    target.source = 'capital-flow';
-  }else{
-    state.fundLogs.push({
-      id:uid(),
-      accountId,
-      date,
-      ownAmount:baseOwn,
-      marginAmount:baseMargin,
-      note:'由投資成本自動同步',
-      source:'capital-flow'
-    });
-  }
-}
-
 function computeDashboard(accountId){
-  const {holdings} = computeHoldingsAsOf(accountId, todayStr());
+  const {holdings, cumRealizedPL} = computeHoldingsAsOf(accountId, todayStr());
   const {rows, totalMV, totalCost, totalUnreal} = enrichHoldings(holdings, todayStr());
   const divs = divForAccount(accountId);
   const totalDiv = divs.reduce((s,d)=>s+(d.total||0),0);
   const fundStatus = fundStatusFor(accountId, todayStr());
-  const capitalStats = capitalFlowStats(accountId, todayStr());
-  const cumRealizedPL = manualDailyPLTotal(accountId, todayStr());
   const totalPL = cumRealizedPL + totalUnreal + totalDiv;
   const returnOnOwn = (fundStatus && fundStatus.ownAmount>0) ? totalPL/fundStatus.ownAmount : null;
-  return {rows, totalMV, totalCost, totalUnreal, cumRealizedPL, totalDiv, fundStatus, capitalStats, totalPL, returnOnOwn, totalRepaid: totalRepaid(accountId)};
+  const remainingPrincipal = fundStatus ? (fundStatus.ownAmount + fundStatus.marginAmount) + cumRealizedPL : null;
+  return {remainingPrincipal, rows, totalMV, totalCost, totalUnreal, cumRealizedPL, totalDiv, fundStatus, totalPL, returnOnOwn, totalRepaid: totalRepaid(accountId)};
 }
 
 function computeEquityCurve(accountId){
@@ -1576,9 +1074,9 @@ function renderDashboardSummary(){
         <div class="dash-sub ${plClass(d.totalUnreal)}">${d.totalCost>0?fmtPct(d.totalUnreal/d.totalCost):'—'}</div>
       </div>
       <div class="dash-item">
-        <div class="dash-label">已實現損益（每日盈虧合計）</div>
+        <div class="dash-label">已實現損益（累計）</div>
         <div class="dash-value ${plClass(d.cumRealizedPL)}">${fmtMoney(d.cumRealizedPL)}</div>
-        <div class="dash-sub">依「每日盈虧」手動紀錄加總</div>
+        <div class="dash-sub">含手續費／證交稅</div>
       </div>
       <div class="dash-item">
         <div class="dash-label">累計配息</div>
@@ -1591,11 +1089,12 @@ function renderDashboardSummary(){
         </div>
         <div class="dash-value" style="font-size:15px;">${d.fundStatus?fmtMoney(d.fundStatus.ownAmount):'—'} <span style="color:var(--ink-soft);font-size:12px;">/</span> ${d.fundStatus?fmtMoney(d.fundStatus.marginAmount):'—'}</div>
         <div class="dash-sub">${d.fundStatus? '總損益對自有資金報酬率（估算）'+fmtPct(d.returnOnOwn) : '尚未記錄資金狀況'}</div>
-        <div style="margin-top:8px;padding-top:8px;border-top:1px dotted var(--paper-line);">
-          <div class="dash-label" style="font-size:12.5px;font-weight:700;color:var(--cover);">總投入資金</div>
-          <div class="dash-value" style="font-size:18px;color:var(--cover);margin-top:2px;">${fmtMoney(d.capitalStats.totalInvested)}</div>
-        </div>
         <div class="dash-sub">累計已還款 ${fmtMoney(d.totalRepaid)}</div>
+      </div>
+      <div class="dash-item">
+        <div class="dash-label">剩餘本金</div>
+        <div class="dash-value ${d.remainingPrincipal==null?'':plClass(d.cumRealizedPL)}">${d.remainingPrincipal==null?'—':fmtMoney(d.remainingPrincipal)}</div>
+        <div class="dash-sub">${d.fundStatus? '總投入 '+fmtMoney(d.fundStatus.ownAmount+d.fundStatus.marginAmount)+'（自有＋借貸）＋ 已實現損益 '+fmtMoney(d.cumRealizedPL) : '尚未記錄資金狀況'}</div>
       </div>
     </div>
   </div>`;
@@ -1606,93 +1105,70 @@ function renderDashboardCharts(){
   if(state.accounts.length===0){ el.innerHTML=''; return; }
   const accId = state.activeAccountId;
   const d = computeDashboard(accId);
-  const curve = computeManualDailyCurve(accId);
-
-  function compactMoney(v){
-    const n = Number(v)||0;
-    const a = Math.abs(n);
-    if(a>=1000000) return (n/1000000).toFixed(a>=10000000?0:1)+'M';
-    if(a>=1000) return (n/1000).toFixed(a>=10000?0:1)+'K';
-    return Math.round(n).toLocaleString('en-US');
-  }
-
-  function lineChartSvg(data){
-    if(!data.length) return '<div class="empty-note">尚無每日盈虧紀錄</div>';
-    const W=720, H=190, L=58, R=16, T=16, B=34;
-    const vals=data.map(x=>Number(x.total)||0);
-    let min=Math.min(...vals), max=Math.max(...vals);
-    if(min===max){ min-=Math.max(1,Math.abs(min)*0.05); max+=Math.max(1,Math.abs(max)*0.05); }
-    const pad=(max-min)*0.08;
-    min-=pad; max+=pad;
-    const x=i=>L+(data.length===1?(W-L-R)/2:i*(W-L-R)/(data.length-1));
-    const y=v=>T+(max-v)*(H-T-B)/(max-min);
-    const pts=data.map((p,i)=>`${x(i).toFixed(1)},${y(Number(p.total)||0).toFixed(1)}`).join(' ');
-    const area=`${L},${H-B} ${pts} ${W-R},${H-B}`;
-    let grid='';
-    for(let i=0;i<4;i++){
-      const val=max-(max-min)*i/3;
-      const yy=y(val);
-      grid += `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#EDE3C8" stroke-width="1"/>`;
-      grid += `<text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="10" fill="#7A6E4E">${compactMoney(val)}</text>`;
-    }
-    const tickIdx=[0, Math.floor((data.length-1)/2), data.length-1].filter((v,i,a)=>a.indexOf(v)===i);
-    let labels='';
-    tickIdx.forEach(i=>{
-      labels += `<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="10" fill="#7A6E4E">${esc(data[i].date)}</text>`;
-    });
-    const zeroY = (min<=0 && max>=0) ? y(0) : null;
-    const zeroLine = zeroY!=null ? `<line x1="${L}" y1="${zeroY}" x2="${W-R}" y2="${zeroY}" stroke="#B9A883" stroke-width="1.1"/>` : '';
-    return `<svg class="native-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="每日盈虧累計走勢">
-      ${grid}${zeroLine}
-      <polygon points="${area}" fill="rgba(179,38,30,0.08)"/>
-      <polyline points="${pts}" fill="none" stroke="#B3261E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-      ${data.length===1?`<circle cx="${x(0)}" cy="${y(vals[0])}" r="3.5" fill="#B3261E"/>`:''}
-      ${labels}
-    </svg>`;
-  }
-
-  function donutChartSvg(rows){
-    if(!rows.length) return '<div class="empty-note">目前無庫存</div>';
-    const colors=['#2E7FB8','#A9812F','#B3261E','#2B4C7E','#6B4E9C','#C97B3D','#8A5A2B','#C9A24E','#B5657A','#7A3B3B','#3A7D6E','#946B46'];
-    const values=rows.map(r=>Math.max(0,Number(r.mv||r.cost)||0));
-    const total=values.reduce((a,b)=>a+b,0);
-    if(total<=0) return '<div class="empty-note">目前無可計算的持股市值</div>';
-    const radius=54, circ=2*Math.PI*radius;
-    let offset=0, arcs='';
-    rows.forEach((r,i)=>{
-      const frac=values[i]/total;
-      const dash=frac*circ;
-      arcs += `<circle cx="80" cy="80" r="${radius}" fill="none" stroke="${colors[i%colors.length]}" stroke-width="24" stroke-dasharray="${dash} ${circ-dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 80 80)"/>`;
-      offset += dash;
-    });
-    const legend=rows.map((r,i)=>{
-      const pct=values[i]/total;
-      return `<div class="native-legend-item"><span class="native-legend-dot" style="background:${colors[i%colors.length]}"></span><span><strong>${esc(r.symbol)}</strong> ${esc(r.name||'')} <span class="native-legend-pct">${(pct*100).toFixed(1)}% · ${fmtMoney(values[i])}</span></span></div>`;
-    }).join('');
-    return `<div class="native-donut-wrap">
-      <svg class="native-donut-svg" viewBox="0 0 160 160" role="img" aria-label="持股市值配置">
-        <circle cx="80" cy="80" r="${radius}" fill="none" stroke="#EFE4C6" stroke-width="24"/>
-        ${arcs}
-        <text x="80" y="76" text-anchor="middle" font-size="11" fill="#7A6E4E">總市值</text>
-        <text x="80" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#2B2620">${compactMoney(total)}</text>
-      </svg>
-      <div class="native-legend">${legend}</div>
-    </div>`;
-  }
+  const curve = computeEquityCurve(accId);
 
   el.innerHTML = `
   <div class="card" style="margin-top:22px;">
-    <div class="charts-row native-charts-row">
-      <div class="chart-box native-chart-box">
-        <h4>累計損益走勢（依每日盈虧）</h4>
-        ${lineChartSvg(curve)}
+    <div class="charts-row">
+      <div class="chart-box">
+        <h4>累計損益走勢（已實現＋未實現＋配息）</h4>
+        ${curve.length? '<canvas id="equityChart"></canvas>' : '<div class="empty-note">尚無交易或收盤價紀錄</div>'}
       </div>
-      <div class="chart-box native-chart-box native-alloc-box">
+      <div class="chart-box">
         <h4>持股市值配置</h4>
-        ${donutChartSvg(d.rows)}
+        ${d.rows.length? '<canvas id="allocChart"></canvas>' : '<div class="empty-note">目前無庫存</div>'}
       </div>
     </div>
   </div>`;
+
+  if(curve.length && typeof Chart==='undefined'){
+    document.getElementById('equityChart').outerHTML = '<div class="empty-note">圖表元件載入失敗（需要網路連線），其餘功能不受影響</div>';
+  }
+  if(d.rows.length && typeof Chart==='undefined'){
+    const allocEl = document.getElementById('allocChart');
+    if(allocEl) allocEl.outerHTML = '<div class="empty-note">圖表元件載入失敗（需要網路連線），其餘功能不受影響</div>';
+  }
+  if(curve.length && typeof Chart!=='undefined'){
+    const ctx = document.getElementById('equityChart');
+    if(equityChartInst) equityChartInst.destroy();
+    equityChartInst = new Chart(ctx, {
+      type:'line',
+      data:{
+        labels: curve.map(c=>c.date),
+        datasets:[{
+          label:'累計損益',
+          data: curve.map(c=>Math.round(c.total)),
+          borderColor:'#B3261E',
+          backgroundColor:'rgba(179,38,30,0.08)',
+          fill:true, tension:.25, pointRadius:0, borderWidth:2
+        }]
+      },
+      options:{
+        responsive:true, maintainAspectRatio:false,
+        plugins:{legend:{display:false}, tooltip:{callbacks:{label:(c)=>'$'+c.parsed.y.toLocaleString('en-US')}}},
+        scales:{
+          x:{ticks:{maxTicksLimit:5, font:{size:10}}, grid:{display:false}},
+          y:{ticks:{font:{size:10}, callback:v=>'$'+Number(v).toLocaleString('en-US')}, grid:{color:'#EDE3C8'}}
+        }
+      }
+    });
+  }
+  if(d.rows.length && typeof Chart!=='undefined'){
+    const ctx2 = document.getElementById('allocChart');
+    if(allocChartInst) allocChartInst.destroy();
+    const colors = ['#2E7FB8','#A9812F','#B3261E','#2B4C7E','#6B4E9C','#C97B3D','#8A5A2B','#C9A24E','#B5657A','#7A3B3B'];
+    allocChartInst = new Chart(ctx2, {
+      type:'doughnut',
+      data:{
+        labels: d.rows.map(r=>r.symbol+' '+r.name),
+        datasets:[{ data: d.rows.map(r=>Math.round(r.mv||r.cost)), backgroundColor: colors, borderColor:'#FFFBEF', borderWidth:2 }]
+      },
+      options:{
+        responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{position:'bottom', labels:{boxWidth:9, font:{size:9.5}}} }
+      }
+    });
+  }
 }
 
 /* ============================= SECTION TABS ============================= */
@@ -1713,12 +1189,11 @@ function renderHoldingsPanel(){
 
   if(rows.length===0){
     return `<div class="panel-head"><h3>庫存股票</h3>
-      <div class="panel-tools"><button class="btn-stamp" data-action="open-holding">＋ 新增庫存</button></div>
+      <div class="panel-tools"><button class="btn-stamp" data-action="open-buy">＋ 新增買進</button></div>
     </div>
-    <div class="card empty-state"><div class="glyph">📈</div><p>目前沒有庫存，新增第一筆庫存資料吧。</p>
-    <button class="btn-stamp" data-action="open-holding">＋ 新增庫存</button></div>`;
+    <div class="card empty-state"><div class="glyph">📈</div><p>目前沒有庫存，新增第一筆買進交易吧。</p>
+    <button class="btn-stamp" data-action="open-buy">＋ 新增買進</button></div>`;
   }
-
   let rowsHtml = rows.map(r=>{
     const acc = accountById(r.accountId);
     const meta = r.meta || {};
@@ -1739,9 +1214,9 @@ function renderHoldingsPanel(){
         ${meta.expectedDate?'<br>下次 '+esc(meta.expectedDate):''}
       </td>
       <td>
-        <button class="btn-icon" data-action="edit-holding" data-accid="${r.accountId}" data-symbol="${esc(r.symbol)}" title="修改股數與均價">✎</button>
         <button class="btn-icon" data-action="update-price" data-symbol="${esc(r.symbol)}" title="更新價格">💲</button>
-        <button class="btn-icon" data-action="edit-meta" data-accid="${r.accountId}" data-symbol="${esc(r.symbol)}" title="編輯股票資訊">⚙</button>
+        <button class="btn-icon" data-action="edit-meta" data-accid="${r.accountId}" data-symbol="${esc(r.symbol)}" title="編輯資訊">✎</button>
+        <button class="btn-icon" data-action="open-sell" data-accid="${r.accountId}" data-symbol="${esc(r.symbol)}" title="賣出">賣</button>
         <button class="btn-icon" data-action="delete-holding" data-accid="${r.accountId}" data-symbol="${esc(r.symbol)}" title="刪除庫存">🗑</button>
       </td>
     </tr>`;
@@ -1750,14 +1225,15 @@ function renderHoldingsPanel(){
   return `<div class="panel-head">
     <h3>庫存股票</h3>
     <div class="panel-tools">
-      <button class="btn-secondary" data-action="bulk-update-holdings-prices" title="更新目前庫存中所有股票的最近收盤價">↻ 一鍵更新股價</button>
-      <button class="btn-stamp" data-action="open-holding">＋ 新增庫存</button>
+      <button class="btn-stamp" data-action="open-buy">＋ 新增買進</button>
+      <button class="btn-secondary" data-action="bulk-fetch-prices">🔄 最新價格</button>
     </div>
   </div>
+  <p style="font-size:11.5px;color:var(--ink-soft);margin:-4px 0 12px;">「最新價格」會抓取台股（上市／上櫃）最近一次收盤價並套用到下方所有庫存；若當日尚無資料，會自動改用最近一次的收盤價。</p>
   <div class="ledger-wrap"><table>
     <thead><tr>
-      <th>股票</th><th class="num">股數</th><th class="num">平均成本</th><th class="num">目前價格</th>
-      <th class="num">市值</th><th class="num">未實現損益</th><th>配息資訊</th><th>操作</th>
+      <th>股票</th><th class="num col-tight">股數</th><th class="num col-tight">平均成本</th><th class="num col-tight">目前價格</th>
+      <th class="num col-tight">市值</th><th class="num col-tight">未實現損益</th><th>配息資訊</th><th class="col-tight">操作</th>
     </tr></thead>
     <tbody>${rowsHtml}</tbody>
   </table></div>`;
@@ -1803,8 +1279,8 @@ function renderTransactionsPanel(){
   return `<div class="panel-head"><h3>交易紀錄</h3>${toolsHtml}</div>
   <div class="ledger-wrap"><table>
     <thead><tr>
-      <th>日期</th><th>別</th><th>股票</th><th class="num">股數</th><th class="num">價格</th>
-      <th class="num">手續費</th><th class="num">交易稅</th>${activeIsAll()?'<th>帳戶</th>':''}<th>操作</th>
+      <th class="col-tight">日期</th><th class="col-tight">別</th><th>股票</th><th class="num col-tight">股數</th><th class="num col-tight">價格</th>
+      <th class="num col-tight">手續費</th><th class="num col-tight">交易稅</th>${activeIsAll()?'<th class="col-tight">帳戶</th>':''}<th class="col-tight">操作</th>
     </tr></thead>
     <tbody>${rowsHtml}</tbody>
   </table></div>`;
@@ -1820,6 +1296,7 @@ function renderDividendsPanel(){
   const toolsHtml = `<div class="panel-tools">
     <span style="font-size:12.5px;color:var(--ink-soft);">累計 <strong class="mono" style="color:var(--ink);">${fmtMoney(total)}</strong></span>
     <button class="btn-stamp" data-action="open-dividend">＋ 新增配息</button>
+    <button class="btn-secondary" data-action="open-import" data-kind="dividend">📥 匯入</button>
   </div>`;
 
   if(divs.length===0){
@@ -1830,9 +1307,6 @@ function renderDividendsPanel(){
     const acc = accountById(d.accountId);
     return `<tr>
       <td class="mono">${d.date}</td>
-      <td><strong>${esc(d.symbol)}</strong> ${esc(d.name||'')}</td>
-      <td class="num">${fmtPrice(d.perShare)}</td>
-      <td class="num">${fmtShares(d.shares)}</td>
       <td class="num" style="font-weight:600;">${fmtMoney(d.total)}</td>
       ${activeIsAll()?`<td><span class="acc-chip"><span class="dot" style="background:${acc?acc.color:'#999'}"></span>${esc(acc?acc.name:'')}</span></td>`:''}
       <td style="font-size:11.5px;color:var(--ink-soft);">${esc(d.note||'')}</td>
@@ -1843,62 +1317,10 @@ function renderDividendsPanel(){
     </tr>`;
   }).join('');
   return `<div class="panel-head"><h3>配息紀錄</h3>${toolsHtml}</div>
-  <div class="ledger-wrap"><table class="compact-record-table dividend-compact-table">
-    <thead><tr><th>日期</th><th>股票</th><th class="num">每股配息</th><th class="num">股數</th><th class="num">總金額</th>${activeIsAll()?'<th>帳戶</th>':''}<th>備註</th><th>操作</th></tr></thead>
+  <div class="ledger-wrap compact"><table>
+    <thead><tr><th class="col-tight">日期</th><th class="num col-tight">金額</th>${activeIsAll()?'<th class="col-tight">帳戶</th>':''}<th>備註</th><th class="col-tight">操作</th></tr></thead>
     <tbody>${rowsHtml}</tbody>
   </table></div>`;
-}
-
-
-/* ============================= PANEL: INVESTMENT COST ============================= */
-function renderInvestmentCostPanel(){
-  if(state.accounts.length===0) return `<div class="empty-state">請先新增帳戶。</div>`;
-  const accId = state.activeAccountId;
-  const logs = capitalFlowsForAccount(accId, todayStr());
-  const stats = capitalFlowStats(accId, todayStr());
-
-  const toolsHtml = `<div class="panel-tools">
-    <button class="btn-stamp" data-action="open-capital-flow">＋ 新增資金紀錄</button>
-  </div>`;
-
-  const summary = `<div class="capital-summary-grid">
-    <div class="capital-summary-item"><span>初始自有＋借貸</span><strong>${fmtMoney(stats.initialTotal)}</strong></div>
-    <div class="capital-summary-item"><span>後續投入</span><strong>${fmtMoney(stats.deposits)}</strong></div>
-    <div class="capital-summary-item"><span>累計提領</span><strong>${fmtMoney(stats.withdrawals)}</strong></div>
-    <div class="capital-summary-item"><span>總投入資金</span><strong>${fmtMoney(stats.totalInvested)}</strong></div>
-  </div>`;
-
-  if(logs.length===0){
-    return `<div class="panel-head"><h3>投資成本</h3>${toolsHtml}</div>
-      <p class="panel-note">記錄後續匯入證券帳戶的資金與從帳戶提領的資金；初始自有與借貸資金會固定取自每個帳戶最早一筆手動「資金狀況」紀錄。</p>
-      ${summary}
-      <div class="card empty-state"><div class="glyph">💰</div><p>尚無投入或提領紀錄。</p>
-      <button class="btn-stamp" data-action="open-capital-flow">＋ 新增第一筆資金紀錄</button></div>`;
-  }
-
-  const rowsHtml = logs.map(r=>{
-    const acc = accountById(r.accountId);
-    const isDeposit = r.type!=='withdraw';
-    return `<tr>
-      <td class="mono">${r.date}</td>
-      <td><span class="badge ${isDeposit?'badge-buy':'badge-sell'}">${isDeposit?'投入資金':'提領資金'}</span></td>
-      <td class="num" style="font-weight:700;">${isDeposit?'+':'−'}${fmtMoney(Math.abs(r.amount||0))}</td>
-      ${activeIsAll()?`<td><span class="acc-chip"><span class="dot" style="background:${acc?acc.color:'#999'}"></span>${esc(acc?acc.name:'')}</span></td>`:''}
-      <td style="font-size:11.5px;color:var(--ink-soft);">${esc(r.note||'')}</td>
-      <td>
-        <button class="btn-icon" data-action="edit-capital-flow" data-id="${r.id}" title="編輯">✎</button>
-        <button class="btn-icon" data-action="delete-capital-flow" data-id="${r.id}" title="刪除">🗑</button>
-      </td>
-    </tr>`;
-  }).join('');
-
-  return `<div class="panel-head"><h3>投資成本</h3>${toolsHtml}</div>
-    <p class="panel-note">記錄後續匯入證券帳戶的資金與從帳戶提領的資金；初始自有與借貸資金會固定取自每個帳戶最早一筆手動「資金狀況」紀錄。此統計會同步顯示在「自有／借貸資金」區塊。</p>
-    ${summary}
-    <div class="ledger-wrap"><table class="compact-record-table capital-flow-table">
-      <thead><tr><th>日期</th><th>類型</th><th class="num">金額</th>${activeIsAll()?'<th>帳戶</th>':''}<th>備註</th><th>操作</th></tr></thead>
-      <tbody>${rowsHtml}</tbody>
-    </table></div>`;
 }
 
 /* ============================= PANEL: REPAYMENT LOG ============================= */
@@ -1911,6 +1333,7 @@ function renderRepaymentPanel(){
   const toolsHtml = `<div class="panel-tools">
     <span style="font-size:12.5px;color:var(--ink-soft);">累計 <strong class="mono" style="color:var(--ink);">${fmtMoney(total)}</strong></span>
     <button class="btn-stamp" data-action="open-repayment">＋ 新增還款紀錄</button>
+    <button class="btn-secondary" data-action="open-import" data-kind="repayment">📥 匯入</button>
   </div>`;
 
   if(logs.length===0){
@@ -1932,8 +1355,8 @@ function renderRepaymentPanel(){
   }).join('');
   return `<div class="panel-head"><h3>還款紀錄</h3>${toolsHtml}</div>
   <p style="font-size:11.5px;color:var(--ink-soft);margin:-4px 0 12px;">單純記錄每期還了多少錢，不會自動從資金狀況的「借貸資金」扣除，如需反映最新餘額請另外更新資金狀況。</p>
-  <div class="ledger-wrap"><table class="compact-record-table repayment-compact-table">
-    <thead><tr><th>日期</th><th class="num">還款金額</th>${activeIsAll()?'<th>帳戶</th>':''}<th>備註</th><th>操作</th></tr></thead>
+  <div class="ledger-wrap compact"><table>
+    <thead><tr><th class="col-tight">日期</th><th class="num col-tight">還款金額</th>${activeIsAll()?'<th class="col-tight">帳戶</th>':''}<th>備註</th><th class="col-tight">操作</th></tr></thead>
     <tbody>${rowsHtml}</tbody>
   </table></div>`;
 }
@@ -1943,28 +1366,6 @@ function dailyLogsForAccount(accountId){
   if(accountId==='all') return state.dailyPLLogs.slice();
   return state.dailyPLLogs.filter(l=>l.accountId===accountId);
 }
-
-function manualDailyPLTotal(accountId, asOfDate){
-  const cutoff = asOfDate || todayStr();
-  return dailyLogsForAccount(accountId)
-    .filter(l=>l.date<=cutoff)
-    .reduce((s,l)=>s + (l.type==='profit' ? (Number(l.amount)||0) : -(Number(l.amount)||0)), 0);
-}
-
-function computeManualDailyCurve(accountId){
-  const grouped = {};
-  dailyLogsForAccount(accountId).forEach(l=>{
-    if(!grouped[l.date]) grouped[l.date] = 0;
-    const amount = Math.abs(Number(l.amount)||0);
-    grouped[l.date] += l.type==='profit' ? amount : -amount;
-  });
-  let cumulative = 0;
-  return Object.keys(grouped).sort().map(date=>{
-    const dailyPL = grouped[date];
-    cumulative += dailyPL;
-    return {date, dailyPL, total:cumulative};
-  });
-}
 function renderManualDailySection(accId){
   const logs = dailyLogsForAccount(accId).slice().sort((a,b)=> b.date.localeCompare(a.date));
   const total = logs.reduce((s,l)=> s + (l.type==='profit'? l.amount : -l.amount), 0);
@@ -1972,6 +1373,7 @@ function renderManualDailySection(accId){
     <span style="font-size:12.5px;color:var(--ink-soft);">手動紀錄合計 <strong class="mono ${plClass(total)}">${fmtMoney(total)}</strong></span>
     <button class="btn-stamp" data-action="open-daily-log" data-type="profit">＋ 賺</button>
     <button class="btn-stamp-loss" data-action="open-daily-log" data-type="loss">－ 賠</button>
+    <button class="btn-secondary" data-action="open-import" data-kind="daily">📥 匯入</button>
   </div>`;
 
   if(logs.length===0){
@@ -1994,8 +1396,8 @@ function renderManualDailySection(accId){
     </tr>`;
   }).join('');
   return `<div class="panel-head"><h3>手動記錄每日賺賠</h3>${toolsHtml}</div>
-  <div class="ledger-wrap"><table class="compact-record-table manual-daily-table">
-    <thead><tr><th>日期</th><th>類型</th><th class="num">金額</th>${activeIsAll()?'<th>帳戶</th>':''}<th>備註</th><th>操作</th></tr></thead>
+  <div class="ledger-wrap compact"><table>
+    <thead><tr><th class="col-tight">日期</th><th class="col-tight">類型</th><th class="num col-tight">金額</th>${activeIsAll()?'<th class="col-tight">帳戶</th>':''}<th>備註</th><th class="col-tight">操作</th></tr></thead>
     <tbody>${rowsHtml}</tbody>
   </table></div>`;
 }
@@ -2003,7 +1405,38 @@ function renderManualDailySection(accId){
 function renderDailyPanel(){
   if(state.accounts.length===0) return `<div class="empty-state">請先新增帳戶。</div>`;
   const accId = state.activeAccountId;
-  return renderManualDailySection(accId);
+  const manualHtml = renderManualDailySection(accId);
+
+  const curve = computeEquityCurve(accId).slice().reverse();
+  let autoHtml;
+  if(curve.length===0){
+    autoHtml = `<div class="card empty-state" style="margin-top:26px;"><div class="glyph">📅</div><p>尚無交易或收盤價紀錄，無法試算每日損益。</p></div>`;
+  } else {
+    const rowsHtml = curve.map(c=>`<tr>
+      <td class="mono">${c.date}</td>
+      <td class="num ${plClass(c.dailyPL)}" style="font-weight:700;">${fmtMoney(c.dailyPL)}</td>
+      <td class="num ${plClass(c.total)}">${fmtMoney(c.total)}</td>
+      <td class="num" style="color:var(--ink-soft);">${fmtMoney(c.unreal)}</td>
+      <td class="num" style="color:var(--ink-soft);">${fmtMoney(c.cumRealizedPL)}</td>
+      <td class="num" style="color:var(--ink-soft);">${fmtMoney(c.divTotal)}</td>
+      <td></td>
+    </tr>`).join('');
+    autoHtml = `
+    <div class="ledger-wrap compact"><table>
+      <thead><tr><th class="col-tight">日期</th><th class="num col-tight">當日損益</th><th class="num col-tight">累計總損益</th><th class="num col-tight">未實現（快照）</th><th class="num col-tight">已實現（累計）</th><th class="num col-tight">配息（累計）</th><th></th></tr></thead>
+      <tbody>${rowsHtml}</tbody>
+    </table></div>`;
+  }
+
+  return `${manualHtml}
+  <div style="margin-top:30px; padding-top:6px; border-top:2px dotted var(--paper-line);">
+    <div class="panel-head" style="margin-bottom:6px;">
+      <h3 style="font-size:14px;color:var(--ink-soft);">系統試算走勢（依交易與收盤價自動計算）</h3>
+      <div class="panel-tools"><button class="btn-secondary" data-action="open-price-log">＋ 記錄收盤價</button></div>
+    </div>
+    <p style="font-size:11.5px;color:var(--ink-soft);margin:-4px 0 12px;">「當日損益」＝當日與前一筆紀錄相比的累計損益變化（已實現＋未實現＋配息），需先記錄收盤價才能反映未實現部位的變動，與上方手動紀錄互不影響。</p>
+    ${autoHtml}
+  </div>`;
 }
 
 /* ============================= PANEL ROOT ============================= */
@@ -2011,8 +1444,8 @@ function renderDailyPanel(){
 function renderPanel(){
   const root = document.getElementById('panelRoot');
   if(currentTab==='holdings') root.innerHTML = renderHoldingsPanel();
+  else if(currentTab==='transactions') root.innerHTML = renderTransactionsPanel();
   else if(currentTab==='dividends') root.innerHTML = renderDividendsPanel();
-  else if(currentTab==='investment-cost') root.innerHTML = renderInvestmentCostPanel();
   else if(currentTab==='repayment') root.innerHTML = renderRepaymentPanel();
   else if(currentTab==='daily') root.innerHTML = renderDailyPanel();
 
@@ -2097,7 +1530,6 @@ function openAccountModal(editId){
           state.transactions = state.transactions.filter(t=>t.accountId!==editing.id);
           state.dividends = state.dividends.filter(d=>d.accountId!==editing.id);
           state.holdingsMeta = state.holdingsMeta.filter(m=>m.accountId!==editing.id);
-          state.manualHoldings = state.manualHoldings.filter(h=>h.accountId!==editing.id);
           state.fundLogs = state.fundLogs.filter(f=>f.accountId!==editing.id);
           state.repaymentLogs = state.repaymentLogs.filter(r=>r.accountId!==editing.id);
           state.dailyPLLogs = state.dailyPLLogs.filter(l=>l.accountId!==editing.id);
@@ -2208,7 +1640,7 @@ function openTransactionModal(opts){
           const origText = lookupBtn.textContent;
           lookupBtn.textContent = '查詢中…'; lookupBtn.disabled = true;
           try{
-            const info = await withOverallTimeout(lookupStockInfo(symbol, date), 20000);
+            const info = await withOverallTimeout(lookupStockInfo(symbol, date), 35000);
             if(!info.ok){ stampToast(info.reason || '查詢失敗，請手動輸入', true); return; }
             if(info.name) root.querySelector('#txName').value = info.name;
             if(/^00/.test(symbol)) root.querySelector('#txCategory').value = 'etf';
@@ -2330,75 +1762,32 @@ function openDividendModal(editId){
   const fixedAccount = activeIsAll() ? null : state.activeAccountId;
   let selectedAccount = editing ? editing.accountId : (fixedAccount || (state.accounts[0]&&state.accounts[0].id));
 
-  function holdingOptions(accId){
-    const holdings = currentHoldingsForAccount(accId);
-    if(holdings.length===0) return '<option value="">（此帳戶尚無庫存）</option>';
-    return holdings.map(h=>`<option value="${esc(h.symbol)}" data-name="${esc(h.name||'')}" data-shares="${h.shares}" ${editing&&editing.symbol===h.symbol?'selected':''}>${esc(h.symbol)} ${esc(h.name||'')}（庫存 ${fmtShares(h.shares)}）</option>`).join('');
-  }
-
   const body = `
   <form id="divForm">
-    ${fixedAccount?`<input type="hidden" id="divAccount" value="${fixedAccount}">`:`<div class="form-row"><label>帳戶</label>${accountSelectHtml(selectedAccount)}</div>`}
-    <div class="form-row"><label>日期</label><input type="date" id="divDate" value="${editing?editing.date:todayStr()}" required></div>
-    <div class="form-row"><label>股票</label><select id="divSymbol">${holdingOptions(selectedAccount)}</select></div>
-    <div class="form-grid2">
-      <div class="form-row"><label>每股配息金額</label><input type="number" step="0.001" id="divPerShare" value="${editing?editing.perShare:''}"></div>
-      <div class="form-row"><label>股數</label><input type="number" step="1" id="divShares" value="${editing?editing.shares:''}"></div>
-    </div>
-    <div class="form-row"><label>總金額</label><input type="number" step="1" id="divTotal" value="${editing?editing.total:''}"></div>
-    <div class="form-row"><label>備註</label><textarea id="divNote">${editing?esc(editing.note||''):''}</textarea></div>
+    ${fixedAccount?'':`<div class="form-row"><label>帳戶</label>${accountSelectHtml(selectedAccount)}</div>`}
+    <div class="form-row"><label>配息日期</label><input type="date" id="divDate" value="${editing?editing.date:todayStr()}" required></div>
+    <div class="form-row"><label>金額</label><input type="number" step="1" min="0" id="divTotal" value="${editing?editing.total:''}" required></div>
+    <div class="form-row"><label>備註</label><input type="text" id="divNote" placeholder="選填，例如 0056 現金股利" value="${editing?esc(editing.note||''):''}"></div>
     <div class="modal-actions">
       ${editing?`<button type="button" class="btn-danger" id="divDeleteBtn" style="margin-right:auto;">刪除</button>`:''}
       <button type="button" class="btn-secondary" data-action="close-modal">取消</button>
       <button type="submit" class="btn-stamp">${editing?'儲存變更':'新增配息'}</button>
     </div>
   </form>`;
-  openModal(editing?'編輯配息':'新增配息紀錄', body, (root)=>{
-    if(editing) root.querySelector('#divAccount') && (root.querySelector('#divAccount').value = editing.accountId);
-    const accSel = root.querySelector('#divAccount');
-    if(accSel && accSel.tagName==='SELECT'){
-      accSel.addEventListener('change', ()=>{
-        selectedAccount = accSel.value;
-        root.querySelector('#divSymbol').innerHTML = holdingOptions(selectedAccount);
-        syncShares();
-      });
-    }
-    function syncShares(){
-      const sel = root.querySelector('#divSymbol');
-      if(sel && sel.value){
-        const opt = sel.options[sel.selectedIndex];
-        if(!editing) root.querySelector('#divShares').value = opt.dataset.shares;
-      }
-      recalcTotal();
-    }
-    root.querySelector('#divSymbol').addEventListener('change', syncShares);
-    function recalcTotal(){
-      const per = parseFloat(root.querySelector('#divPerShare').value)||0;
-      const sh = parseFloat(root.querySelector('#divShares').value)||0;
-      if(per>0 && sh>0 && !root.dataset.totalTouched) root.querySelector('#divTotal').value = Math.round(per*sh);
-    }
-    root.querySelector('#divPerShare').addEventListener('input', recalcTotal);
-    root.querySelector('#divShares').addEventListener('input', recalcTotal);
-    root.querySelector('#divTotal').addEventListener('input', ()=>{ root.dataset.totalTouched='1'; });
-    if(!editing) syncShares();
 
+  openModal(editing?'編輯配息':'新增配息紀錄', body, (root)=>{
     root.querySelector('#divForm').addEventListener('submit', (e)=>{
       e.preventDefault();
-      const accountId = fixedAccount || root.querySelector('#divAccount').value;
-      const sel = root.querySelector('#divSymbol');
-      const symbol = sel.value;
-      if(!symbol){ stampToast('此帳戶尚無庫存', true); return; }
-      const opt = sel.options[sel.selectedIndex];
-      const name = opt.dataset.name;
+      const accountId = fixedAccount || root.querySelector('.modal-body select').value;
+      if(!accountId){ stampToast('請先新增帳戶', true); return; }
       const date = root.querySelector('#divDate').value;
-      const perShare = parseFloat(root.querySelector('#divPerShare').value)||0;
-      const shares = parseFloat(root.querySelector('#divShares').value)||0;
-      const total = parseFloat(root.querySelector('#divTotal').value)||0;
+      const total = Math.abs(parseFloat(root.querySelector('#divTotal').value)||0);
       const note = root.querySelector('#divNote').value.trim();
+      if(total<=0){ stampToast('請輸入配息金額', true); return; }
       if(editing){
-        Object.assign(editing, {accountId, date, symbol, name, perShare, shares, total, note});
+        Object.assign(editing, {accountId, date, total, note});
       } else {
-        state.dividends.push({id:uid(), accountId, date, symbol, name, perShare, shares, total, note});
+        state.dividends.push({id:uid(), accountId, date, total, note});
       }
       saveState();
       closeModal();
@@ -2485,141 +1874,6 @@ function openDailyLogModal(opts){
   });
 }
 
-
-/* ============================= MODALS: MANUAL HOLDING ============================= */
-function openHoldingModal(){
-  const fixedAccount = activeIsAll() ? null : state.activeAccountId;
-  const selectedAccount = fixedAccount || (state.accounts[0] && state.accounts[0].id);
-  const body = `
-  <form id="holdingForm">
-    ${fixedAccount?'':`<div class="form-row"><label>帳戶</label>${accountSelectHtml(selectedAccount)}</div>`}
-    <div class="form-grid2">
-      <div class="form-row"><label>股票代號</label>
-        <div style="display:flex;gap:6px;align-items:center;">
-          <input type="text" id="holdingSymbol" required placeholder="例如 2330" style="flex:1;min-width:0;">
-          <button type="button" class="btn-secondary" id="holdingLookupBtn" style="white-space:nowrap;">查詢</button>
-        </div>
-        <div class="form-hint" id="holdingLookupStatus">輸入股票代號後可自動查詢股票名稱。</div>
-      </div>
-      <div class="form-row"><label>股票名稱</label><input type="text" id="holdingName" placeholder="查詢後自動帶入"></div>
-    </div>
-    <div class="form-grid2">
-      <div class="form-row"><label>股數</label><input type="number" id="holdingShares" min="0" step="1" required></div>
-      <div class="form-row"><label>平均成本</label><input type="number" id="holdingAvgCost" min="0" step="0.01" required></div>
-    </div>
-    <div class="form-row"><label>類別</label>
-      <select id="holdingCategory">
-        <option value="stock">個股</option>
-        <option value="etf">ETF</option>
-      </select>
-      <div class="form-hint">查詢股票代號後會自動分類，仍可手動調整。</div>
-    </div>
-    <div class="modal-actions">
-      <button type="button" class="btn-secondary" data-action="close-modal">取消</button>
-      <button type="submit" class="btn-stamp">新增庫存</button>
-    </div>
-  </form>`;
-  openModal('新增庫存', body, (root)=>{
-    const symbolEl = root.querySelector('#holdingSymbol');
-    const nameEl = root.querySelector('#holdingName');
-    const lookupBtn = root.querySelector('#holdingLookupBtn');
-    const lookupStatus = root.querySelector('#holdingLookupStatus');
-
-    async function lookupHoldingStock(){
-      const symbol = symbolEl.value.trim().toUpperCase();
-      if(!symbol){ lookupStatus.textContent='請先輸入股票代號。'; symbolEl.focus(); return; }
-      lookupBtn.disabled=true;
-      lookupStatus.textContent='查詢中…';
-      try{
-        const info = await withOverallTimeout(lookupStockInfo(symbol, todayStr()), 20000);
-        if(!info) throw new Error('查無此股票代號');
-        if(info.name) nameEl.value=info.name;
-        const categoryEl = root.querySelector('#holdingCategory');
-        if(categoryEl) categoryEl.value = inferStockCategory(info, symbol, info.name || nameEl.value);
-        lookupStatus.textContent = info.name
-          ? `已找到：${info.name}｜已自動分類為${categoryEl && categoryEl.value==='etf' ? ' ETF' : '個股'}`
-          : '已找到股票資料';
-      }catch(err){
-        lookupStatus.textContent = err && err.message ? err.message : '股票資料查詢失敗，請稍後再試。';
-      }finally{
-        lookupBtn.disabled=false;
-      }
-    }
-    lookupBtn.addEventListener('click', lookupHoldingStock);
-    symbolEl.addEventListener('keydown', e=>{
-      if(e.key==='Enter'){ e.preventDefault(); lookupHoldingStock(); }
-    });
-
-    root.querySelector('#holdingForm').addEventListener('submit', (e)=>{
-      e.preventDefault();
-      const accountId = fixedAccount || root.querySelector('.modal-body select').value;
-      const symbol = root.querySelector('#holdingSymbol').value.trim().toUpperCase();
-      const name = root.querySelector('#holdingName').value.trim();
-      const shares = parseFloat(root.querySelector('#holdingShares').value)||0;
-      const avgCost = parseFloat(root.querySelector('#holdingAvgCost').value)||0;
-      const category = root.querySelector('#holdingCategory').value;
-      if(!accountId || !symbol || shares<=0 || avgCost<0){ stampToast('請完整輸入庫存資料', true); return; }
-      upsertManualHolding(accountId, symbol, name||symbol, category, shares, avgCost);
-      ensureMeta(accountId, symbol, name||symbol, category);
-      saveState();
-      closeModal();
-      currentTab='holdings';
-      render();
-    });
-  });
-}
-
-
-function openEditHoldingModal(accountId, symbol){
-  const {holdings} = computeHoldingsAsOf(accountId, todayStr());
-  const h = holdings.find(x=>x.symbol===symbol);
-  if(!h){ stampToast('找不到庫存資料', true); return; }
-
-  const body = `
-  <form id="editHoldingForm">
-    <div class="form-row">
-      <label>股票</label>
-      <div class="paper-note"><strong>${esc(h.symbol)}</strong> ${esc(h.name||'')}</div>
-    </div>
-    <div class="form-grid2">
-      <div class="form-row">
-        <label>股數</label>
-        <input type="number" id="editHoldingShares" min="0" step="1" required value="${Number(h.shares)||0}">
-      </div>
-      <div class="form-row">
-        <label>平均成本</label>
-        <input type="number" id="editHoldingAvgCost" min="0" step="0.01" required value="${Number(h.avgCost||0).toFixed(2)}">
-      </div>
-    </div>
-    <div class="form-row">
-      <label>類別</label>
-      <select id="editHoldingCategory">
-        <option value="stock" ${h.category==='stock'?'selected':''}>個股</option>
-        <option value="etf" ${h.category==='etf'?'selected':''}>ETF</option>
-      </select>
-    </div>
-    <div class="modal-actions">
-      <button type="button" class="btn-secondary" data-action="close-modal">取消</button>
-      <button type="submit" class="btn-stamp">儲存修改</button>
-    </div>
-  </form>`;
-
-  openModal('修改庫存', body, root=>{
-    root.querySelector('#editHoldingForm').addEventListener('submit', e=>{
-      e.preventDefault();
-      const shares = Math.max(0, parseFloat(root.querySelector('#editHoldingShares').value)||0);
-      const avgCost = Math.max(0, parseFloat(root.querySelector('#editHoldingAvgCost').value)||0);
-      const category = root.querySelector('#editHoldingCategory').value;
-      upsertManualHolding(accountId, symbol, h.name||symbol, category, shares, avgCost);
-      const meta = ensureMeta(accountId, symbol, h.name||symbol, category);
-      meta.category = category;
-      saveState();
-      closeModal();
-      render();
-    });
-  });
-}
-
 /* ============================= MODALS: META (holding info / expected dividend) ============================= */
 function openMetaModal(accountId, symbol){
   const meta = ensureMeta(accountId, symbol);
@@ -2703,7 +1957,7 @@ function openPriceModal(presetSymbol){
       <div class="form-row"><label>日期</label><input type="date" id="priceDate" value="${todayStr()}" required></div>
       <div class="form-row"><label>收盤價 <button type="button" class="btn-text" id="priceLookupBtn">🔍 自動抓取</button></label><input type="number" step="0.01" min="0" id="priceValue" required></div>
     </div>
-    <div class="form-hint">自動抓取取自證交所／櫃買中心公開資料；若選擇日期為週末、國定假日或休市日，會自動帶入該日期以前最近一個交易日的收盤價。用於試算未實現損益與每日盈虧走勢，不影響已成交的交易紀錄。</div>
+    <div class="form-hint">自動抓取取自證交所／櫃買中心公開資料，僅提供最新交易日或該股票已公開的歷史收盤資料；查詢不到時請手動輸入。用於試算未實現損益與每日盈虧走勢，不影響已成交的交易紀錄。</div>
     <div class="modal-actions">
       <button type="button" class="btn-secondary" data-action="close-modal">取消</button>
       <button type="submit" class="btn-stamp">儲存價格</button>
@@ -2718,7 +1972,7 @@ function openPriceModal(presetSymbol){
       const origText = btn.textContent;
       btn.textContent = '查詢中…'; btn.disabled = true;
       try{
-        const info = await withOverallTimeout(lookupStockInfo(symbol, date), 20000);
+        const info = await withOverallTimeout(lookupStockInfo(symbol, date), 35000);
         if(!info.ok){ stampToast(info.reason || '查詢失敗，請手動輸入', true); return; }
         if(info.price!=null){
           root.querySelector('#priceValue').value = info.price;
@@ -2823,107 +2077,16 @@ function openSyncModal(){
   });
 }
 
-
-/* ============================= MODALS: INVESTMENT COST ============================= */
-function openCapitalFlowModal(editId){
-  const editing = editId ? state.capitalFlowLogs.find(r=>r.id===editId) : null;
-  const fixedAccount = activeIsAll() ? null : state.activeAccountId;
-  const selectedAccount = editing ? editing.accountId : (fixedAccount || (state.accounts[0] && state.accounts[0].id));
-  const type = editing ? editing.type : 'deposit';
-
-  const body = `
-  <form id="capitalFlowForm">
-    ${fixedAccount?'':`<div class="form-row"><label>帳戶</label>${accountSelectHtml(selectedAccount)}</div>`}
-    <div class="form-grid2">
-      <div class="form-row"><label>日期</label><input type="date" id="capitalDate" value="${editing?editing.date:todayStr()}" required></div>
-      <div class="form-row"><label>類型</label>
-        <select id="capitalType">
-          <option value="deposit" ${type==='deposit'?'selected':''}>投入資金</option>
-          <option value="withdraw" ${type==='withdraw'?'selected':''}>提領資金</option>
-        </select>
-      </div>
-    </div>
-    <div class="form-row"><label>金額</label><input type="number" step="1" min="0" id="capitalAmount" value="${editing?Math.abs(editing.amount||0):''}" placeholder="例如 100000" required></div>
-    <div class="form-row"><label>備註</label><input type="text" id="capitalNote" value="${editing?esc(editing.note||''):''}" placeholder="選填，例如首次投入、追加資金、提領獲利"></div>
-    <div class="form-hint">新增「投入資金」時會同步增加此帳戶的自有資金；新增「提領資金」時會同步扣減自有資金。股票買賣本身不需要在此重複記錄。</div>
-    <div class="modal-actions">
-      ${editing?`<button type="button" class="btn-danger" id="capitalDeleteBtn" style="margin-right:auto;">刪除</button>`:''}
-      <button type="button" class="btn-secondary" data-action="close-modal">取消</button>
-      <button type="submit" class="btn-stamp">${editing?'儲存變更':'新增紀錄'}</button>
-    </div>
-  </form>`;
-
-  openModal(editing?'編輯投資成本':'新增投資成本', body, (root)=>{
-    root.querySelector('#capitalFlowForm').addEventListener('submit', (e)=>{
-      e.preventDefault();
-      const accountId = fixedAccount || root.querySelector('.modal-body select').value;
-      const date = root.querySelector('#capitalDate').value;
-      const flowType = root.querySelector('#capitalType').value;
-      const amount = Math.abs(parseFloat(root.querySelector('#capitalAmount').value)||0);
-      const note = root.querySelector('#capitalNote').value.trim();
-      if(!accountId){ stampToast('請先新增帳戶', true); return; }
-      if(amount<=0){ stampToast('請輸入金額', true); return; }
-      if(editing){
-        const previousEntry = {
-          accountId:editing.accountId,
-          date:editing.date,
-          type:editing.type,
-          amount:editing.amount
-        };
-
-        // 若編輯時換了帳戶，先把舊帳戶的原資金流影響反向還原。
-        if(previousEntry.accountId && previousEntry.accountId!==accountId){
-          const prevAmount = Math.abs(Number(previousEntry.amount)||0);
-          const reverseType = previousEntry.type==='withdraw' ? 'deposit' : 'withdraw';
-          applyCapitalFlowToOwnFunds(previousEntry.accountId, previousEntry.date, reverseType, prevAmount);
-          applyCapitalFlowToOwnFunds(accountId, date, flowType, amount);
-        }else{
-          applyCapitalFlowToOwnFunds(accountId, date, flowType, amount, previousEntry);
-        }
-
-        Object.assign(editing, {accountId, date, type:flowType, amount, note});
-      }else{
-        state.capitalFlowLogs.push({id:uid(), accountId, date, type:flowType, amount, note});
-        applyCapitalFlowToOwnFunds(accountId, date, flowType, amount);
-      }
-      saveState();
-      closeModal();
-      currentTab='investment-cost';
-      render();
-    });
-    if(editing){
-      root.querySelector('#capitalDeleteBtn').addEventListener('click', ()=>{
-        closeModal();
-        confirmAction('確定要刪除這筆投資成本紀錄嗎？', ()=>{
-          state.capitalFlowLogs = state.capitalFlowLogs.filter(r=>r.id!==editing.id);
-          saveState();
-          render();
-        });
-      });
-    }
-  });
-}
-
 /* ============================= MODALS: FUND STATUS LOG ============================= */
 function openFundLogModal(preselectAccount){
   const fixedAccount = activeIsAll() ? null : state.activeAccountId;
   let selectedAccount = preselectAccount || fixedAccount || (state.accounts[0] && state.accounts[0].id);
 
-  function capitalSummaryHtml(accId){
-    const s = capitalFlowStats(accId, todayStr());
-    return `<div class="capital-modal-summary">
-      <div><span>初始自有＋借貸</span><strong>${fmtMoney(s.initialTotal)}</strong></div>
-      <div><span>後續投入</span><strong>${fmtMoney(s.deposits)}</strong></div>
-      <div><span>累計提領</span><strong>${fmtMoney(s.withdrawals)}</strong></div>
-      <div><span>總投入資金</span><strong>${fmtMoney(s.totalInvested)}</strong></div>
-    </div>`;
-  }
-
   function historyHtml(accId){
     const logs = fundLogsForAccount(accId);
     if(logs.length===0) return '<p class="form-hint">此帳戶尚無資金紀錄。</p>';
-    return `<div class="ledger-wrap" style="margin-bottom:14px;"><table>
-      <thead><tr><th>日期</th><th class="num">自有資金</th><th class="num">借貸資金</th><th>備註</th><th></th></tr></thead>
+    return `<div class="ledger-wrap compact" style="margin-bottom:14px;"><table>
+      <thead><tr><th class="col-tight">日期</th><th class="num col-tight">自有資金</th><th class="num col-tight">借貸資金</th><th>備註</th><th class="col-tight"></th></tr></thead>
       <tbody>${logs.map(l=>`<tr>
         <td class="mono">${l.date}</td>
         <td class="num">${fmtMoney(l.ownAmount)}</td>
@@ -2936,8 +2099,6 @@ function openFundLogModal(preselectAccount){
 
   const body = `
     ${fixedAccount?'':`<div class="form-row"><label>帳戶</label>${accountSelectHtml(selectedAccount)}</div>`}
-    <div class="form-hint" style="margin-bottom:7px;">投資成本統計（來自「投資成本」頁面）</div>
-    <div id="fundCapitalSummaryWrap">${capitalSummaryHtml(selectedAccount)}</div>
     <div id="fundHistoryWrap">${historyHtml(selectedAccount)}</div>
     <form id="fundLogForm">
       <div class="form-grid2">
@@ -2976,7 +2137,6 @@ function openFundLogModal(preselectAccount){
     if(realAccSel){
       realAccSel.addEventListener('change', ()=>{
         selectedAccount = realAccSel.value;
-        root.querySelector('#fundCapitalSummaryWrap').innerHTML = capitalSummaryHtml(selectedAccount);
         root.querySelector('#fundHistoryWrap').innerHTML = historyHtml(selectedAccount);
         bindDeleteButtons();
       });
@@ -2990,7 +2150,7 @@ function openFundLogModal(preselectAccount){
       const ownAmount = parseFloat(root.querySelector('#fundOwn').value)||0;
       const marginAmount = parseFloat(root.querySelector('#fundMargin').value)||0;
       const note = root.querySelector('#fundNote').value.trim();
-      state.fundLogs.push({id:uid(), accountId, date, ownAmount, marginAmount, note, source:'manual'});
+      state.fundLogs.push({id:uid(), accountId, date, ownAmount, marginAmount, note});
       saveState();
       closeModal();
       render();
@@ -3049,6 +2209,87 @@ function openRepaymentModal(editId){
   });
 }
 
+/* ============================= MODALS: BULK IMPORT (date + amount) ============================= */
+const IMPORT_KIND_META = {
+  daily:      {title:'匯入每日盈虧', hint:'每行一筆：日期,金額（正數＝賺，負數＝賠）', example:'2026-08-01,5000\n2026-08-02,-2000', tab:'daily'},
+  dividend:   {title:'匯入配息紀錄', hint:'每行一筆：日期,金額', example:'2026-07-01,3500\n2026-10-15,1200', tab:'dividends'},
+  repayment:  {title:'匯入還款紀錄', hint:'每行一筆：日期,金額', example:'2026-02-01,15000\n2026-03-01,15000', tab:'repayment'}
+};
+
+function parseImportLines(text){
+  const lines = text.split(/\r?\n/).map(l=>l.trim()).filter(l=>l.length>0);
+  return lines.map(line=>{
+    const parts = line.split(/[,\t]+|\s{2,}|\s(?=[\d$-])/).map(p=>p.trim()).filter(p=>p.length>0);
+    if(parts.length<2) return {raw:line, ok:false, error:'格式不完整（需要日期與金額兩個欄位）'};
+    const [rawDate, rawAmount] = parts;
+    const dm = rawDate.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/);
+    if(!dm) return {raw:line, ok:false, error:'日期格式錯誤（請用 YYYY-MM-DD 或 YYYY/MM/DD）'};
+    const date = `${dm[1]}-${String(dm[2]).padStart(2,'0')}-${String(dm[3]).padStart(2,'0')}`;
+    const amount = parseFloat(String(rawAmount).replace(/[$,\s]/g,''));
+    if(isNaN(amount)) return {raw:line, ok:false, error:'金額格式錯誤'};
+    return {raw:line, ok:true, date, amount};
+  });
+}
+
+function openImportModal(kind){
+  const meta = IMPORT_KIND_META[kind];
+  const fixedAccount = activeIsAll() ? null : state.activeAccountId;
+  let selectedAccount = fixedAccount || (state.accounts[0] && state.accounts[0].id);
+
+  const body = `
+    ${fixedAccount?'':`<div class="form-row"><label>帳戶</label>${accountSelectHtml(selectedAccount)}</div>`}
+    <div class="form-row">
+      <label>貼上資料</label>
+      <textarea id="importText" rows="7" placeholder="${esc(meta.example)}" style="font-family:'IBM Plex Mono',monospace;"></textarea>
+      <div class="form-hint">${esc(meta.hint)}，可用逗號、Tab 或空白分隔；一行一筆，可直接從 Excel／記事本複製貼上。</div>
+    </div>
+    <div class="form-row"><label>套用到所有匯入紀錄的備註（選填）</label><input type="text" id="importNote" placeholder="選填"></div>
+    <div id="importResult"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" data-action="close-modal">關閉</button>
+      <button type="button" class="btn-stamp" id="importGoBtn">解析並匯入</button>
+    </div>`;
+
+  openModal(meta.title, body, (root)=>{
+    root.querySelector('#importGoBtn').addEventListener('click', ()=>{
+      const accountId = fixedAccount || (root.querySelector('.modal-body select') && root.querySelector('.modal-body select').value);
+      if(!accountId){ stampToast('請先新增帳戶', true); return; }
+      const text = root.querySelector('#importText').value;
+      const note = root.querySelector('#importNote').value.trim();
+      const parsed = parseImportLines(text);
+      if(parsed.length===0){ stampToast('請先貼上資料', true); return; }
+      let okCount = 0;
+      parsed.forEach(p=>{
+        if(!p.ok) return;
+        if(kind==='daily'){
+          const type = p.amount < 0 ? 'loss' : 'profit';
+          state.dailyPLLogs.push({id:uid(), accountId, date:p.date, type, amount:Math.abs(p.amount), note});
+        } else if(kind==='dividend'){
+          state.dividends.push({id:uid(), accountId, date:p.date, total:Math.abs(p.amount), note});
+        } else if(kind==='repayment'){
+          state.repaymentLogs.push({id:uid(), accountId, date:p.date, amount:Math.abs(p.amount), note});
+        }
+        okCount++;
+      });
+      const failed = parsed.filter(p=>!p.ok);
+      if(okCount>0) saveState(false);
+      const resEl = root.querySelector('#importResult');
+      resEl.innerHTML = `<p class="form-hint" style="margin-top:10px;">
+        ✓ 成功匯入 ${okCount} 筆${failed.length?`　✕ 略過 ${failed.length} 筆`:''}
+      </p>` + (failed.length ? `<div class="ledger-wrap" style="margin-top:6px;"><table>
+        <thead><tr><th>原始內容</th><th>問題</th></tr></thead>
+        <tbody>${failed.map(f=>`<tr><td class="mono" style="font-size:11.5px;">${esc(f.raw)}</td><td style="font-size:11.5px;color:var(--red);">${esc(f.error)}</td></tr>`).join('')}</tbody>
+      </table></div>` : '');
+      root.querySelector('#importText').value = failed.map(f=>f.raw).join('\n');
+      if(okCount>0){
+        stampToast(`已匯入 ${okCount} 筆`);
+        currentTab = meta.tab;
+        render();
+      }
+    });
+  });
+}
+
 /* ============================= IMPORT / EXPORT ============================= */
 function exportData(){
   const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
@@ -3094,51 +2335,33 @@ document.addEventListener('click', (e)=>{
       break;
     case 'add-account': openAccountModal(); break;
     case 'edit-account': openAccountModal(btn.dataset.id); break;
-    case 'open-holding': openHoldingModal(); break;
-    case 'edit-holding':
-      openEditHoldingModal(btn.dataset.accid, btn.dataset.symbol);
+    case 'open-buy': openTransactionModal({action:'buy'}); break;
+    case 'open-sell': openTransactionModal({action:'sell', accountId:btn.dataset.accid, symbol:btn.dataset.symbol}); break;
+    case 'delete-holding':
+      {
+        const accId = btn.dataset.accid, symbol = btn.dataset.symbol;
+        const acc = accountById(accId);
+        confirmAction(`確定要刪除「${symbol}」嗎？這會清除「${acc?acc.name:''}」帳戶中此股票的所有買賣交易紀錄（含已實現損益），且無法復原，建議先匯出備份。`, ()=>{
+          state.transactions = state.transactions.filter(t=>!(t.accountId===accId && t.symbol===symbol));
+          state.holdingsMeta = state.holdingsMeta.filter(m=>!(m.accountId===accId && m.symbol===symbol));
+          saveState();
+          render();
+        });
+      }
       break;
-
-    case 'delete-holding': {
-      const accid = btn.dataset.accid;
-      const symbol = btn.dataset.symbol;
-      const {holdings} = computeHoldingsAsOf(accid, todayStr());
-      const h = holdings.find(x=>x.symbol===symbol);
-      const label = h ? `${h.symbol} ${h.name||''}`.trim() : symbol;
-
-      confirmAction(`確定要刪除庫存「${label}」嗎？\n\n這只會刪除目前庫存資料，不會刪除每日盈虧、配息或股價歷史紀錄。`, ()=>{
-        state.manualHoldings = state.manualHoldings.filter(x=>!(x.accountId===accid && x.symbol===symbol));
-
-        const hasLegacyTx = state.transactions.some(x=>x.accountId===accid && x.symbol===symbol);
-        if(hasLegacyTx){
-          upsertManualHolding(
-            accid,
-            symbol,
-            h && h.name ? h.name : symbol,
-            h && h.category ? h.category : 'stock',
-            0,
-            0
-          );
-        }
-
-        saveState();
-        render();
+    case 'open-sell-generic': openTransactionModal({action:'sell'}); break;
+    case 'edit-transaction': openTransactionModal({editId:btn.dataset.id}); break;
+    case 'delete-transaction':
+      confirmAction('確定要刪除這筆交易紀錄嗎？', ()=>{
+        state.transactions = state.transactions.filter(t=>t.id!==btn.dataset.id);
+        saveState(); render();
       });
       break;
-    }
     case 'open-dividend': openDividendModal(); break;
     case 'edit-dividend': openDividendModal(btn.dataset.id); break;
     case 'delete-dividend':
       confirmAction('確定要刪除這筆配息紀錄嗎？', ()=>{
         state.dividends = state.dividends.filter(d=>d.id!==btn.dataset.id);
-        saveState(); render();
-      });
-      break;
-    case 'open-capital-flow': openCapitalFlowModal(); break;
-    case 'edit-capital-flow': openCapitalFlowModal(btn.dataset.id); break;
-    case 'delete-capital-flow':
-      confirmAction('確定要刪除這筆投資成本紀錄嗎？', ()=>{
-        state.capitalFlowLogs = state.capitalFlowLogs.filter(r=>r.id!==btn.dataset.id);
         saveState(); render();
       });
       break;
@@ -3152,12 +2375,24 @@ document.addEventListener('click', (e)=>{
       break;
     case 'edit-meta': openMetaModal(btn.dataset.accid, btn.dataset.symbol); break;
     case 'update-price': openPriceModal(btn.dataset.symbol); break;
-    case 'bulk-update-holdings-prices':
-      bulkFetchTodayPrices();
+    case 'bulk-fetch-prices':
+      (async ()=>{
+        const origText = btn.textContent;
+        btn.textContent = '更新中…'; btn.disabled = true;
+        try{
+          await withOverallTimeout(bulkFetchTodayPrices(), 40000);
+        }catch(e){
+          console.error(e);
+          stampToast('查詢逾時，請確認網路連線後再試一次', true);
+        } finally {
+          btn.textContent = origText; btn.disabled = false;
+        }
+      })();
       break;
     case 'open-price-log': openPriceModal(); break;
     case 'open-fundlog': openFundLogModal(); break;
     case 'open-daily-log': openDailyLogModal({type:btn.dataset.type}); break;
+    case 'open-import': openImportModal(btn.dataset.kind); break;
     case 'edit-daily-log': openDailyLogModal({editId:btn.dataset.id}); break;
     case 'delete-daily-log':
       confirmAction('確定要刪除這筆每日賺賠紀錄嗎？', ()=>{
