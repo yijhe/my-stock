@@ -354,6 +354,7 @@ function defaultState(){
     holdingsMeta: [],     // {id, accountId, symbol, name, category, freq, expectedDate, note}
     fundLogs: [],          // {id, accountId, date, ownAmount, marginAmount, note} - manually-entered snapshot of capital invested vs borrowed
     repaymentLogs: [],     // {id, accountId, date, amount, note} - manually-entered per-period loan repayment record
+    realizedSource: 'tx',  // 'tx' = 已實現損益由交易紀錄計算；'daily' = 由每日盈虧手動紀錄加總
     dailyPLLogs: []        // {id, accountId, date, type:'profit'|'loss', amount, note} - manually-entered daily gain/loss, independent of computed holdings
   };
 }
@@ -955,7 +956,12 @@ function fundStatusFor(accountId, asOfDate){
 }
 
 function computeDashboard(accountId){
-  const {holdings, cumRealizedPL} = computeHoldingsAsOf(accountId, todayStr());
+  const {holdings, cumRealizedPL: txRealizedPL} = computeHoldingsAsOf(accountId, todayStr());
+  const realizedSource = state.realizedSource==='daily' ? 'daily' : 'tx';
+  const dailyRealizedPL = state.dailyPLLogs
+    .filter(l=> accountId==='all' || l.accountId===accountId)
+    .reduce((sum,l)=> sum + (l.type==='loss' ? -1 : 1)*(l.amount||0), 0);
+  const cumRealizedPL = realizedSource==='daily' ? dailyRealizedPL : txRealizedPL;
   const {rows, totalMV, totalCost, totalUnreal} = enrichHoldings(holdings, todayStr());
   const divs = divForAccount(accountId);
   const totalDiv = divs.reduce((s,d)=>s+(d.total||0),0);
@@ -963,7 +969,7 @@ function computeDashboard(accountId){
   const totalPL = cumRealizedPL + totalUnreal + totalDiv;
   const returnOnOwn = (fundStatus && fundStatus.ownAmount>0) ? totalPL/fundStatus.ownAmount : null;
   const remainingPrincipal = fundStatus ? (fundStatus.ownAmount + fundStatus.marginAmount) + cumRealizedPL : null;
-  return {remainingPrincipal, rows, totalMV, totalCost, totalUnreal, cumRealizedPL, totalDiv, fundStatus, totalPL, returnOnOwn, totalRepaid: totalRepaid(accountId)};
+  return {realizedSource, txRealizedPL, dailyRealizedPL, remainingPrincipal, rows, totalMV, totalCost, totalUnreal, cumRealizedPL, totalDiv, fundStatus, totalPL, returnOnOwn, totalRepaid: totalRepaid(accountId)};
 }
 
 function computeEquityCurve(accountId){
@@ -1076,7 +1082,12 @@ function renderDashboardSummary(){
       <div class="dash-item">
         <div class="dash-label">已實現損益（累計）</div>
         <div class="dash-value ${plClass(d.cumRealizedPL)}">${fmtMoney(d.cumRealizedPL)}</div>
-        <div class="dash-sub">含手續費／證交稅</div>
+        <div class="dash-sub" style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
+          <span style="color:var(--ink-soft);">計算來源</span>
+          <button class="btn-icon" data-action="set-realized-source" data-source="tx" style="padding:1px 6px;font-size:11px;border:1px solid var(--border);${d.realizedSource==='tx'?'background:var(--cover);color:#fff;':''}">交易紀錄</button>
+          <button class="btn-icon" data-action="set-realized-source" data-source="daily" style="padding:1px 6px;font-size:11px;border:1px solid var(--border);${d.realizedSource==='daily'?'background:var(--cover);color:#fff;':''}">每日盈虧</button>
+        </div>
+        <div class="dash-sub">${d.realizedSource==='tx'?'含手續費／證交稅':'每日盈虧賺 − 賠加總'}</div>
       </div>
       <div class="dash-item">
         <div class="dash-label">累計配息</div>
@@ -2390,6 +2401,10 @@ document.addEventListener('click', (e)=>{
       })();
       break;
     case 'open-price-log': openPriceModal(); break;
+    case 'set-realized-source':
+      state.realizedSource = btn.dataset.source==='daily' ? 'daily' : 'tx';
+      saveState(); render();
+      break;
     case 'open-fundlog': openFundLogModal(); break;
     case 'open-daily-log': openDailyLogModal({type:btn.dataset.type}); break;
     case 'open-import': openImportModal(btn.dataset.kind); break;
